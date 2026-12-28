@@ -1,0 +1,347 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="JMS">
+    <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux
+      2.4.18-4custom i686) [Netscape]">
+    <title>MPCS_56600-Lab_2</title>
+  </head>
+  <body style="color: rgb(0, 0, 0); background-color: rgb(255, 255,
+    255);" vlink="#ff0000" link="#0000ff" alink="#000088">
+    <font style="font-family: Times New Roman,Times,serif;" size="+2">Lab
+
+
+
+
+
+
+
+      2 Details for MPCS 56600</font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Each
+lab
+
+
+
+
+
+
+
+
+        will consist of a small problem and details of how to proceed.
+        Each lab is intended to give every student hands-on experience
+        with the core concepts and technologies covered during the
+        course.&nbsp; A student may concentrate, as a team member, on
+        one technology over another for the final project, but labs are
+        designed to give each and every student exposure to all the
+        technologies that come into play.&nbsp; You need to submit labs
+        to the TAs for grading--see submission instructions below.&nbsp;
+        Generally, unless otherwise specified, you will have one week to
+        complete each assigned lab.</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">See
+the
+
+
+
+
+
+
+
+
+        syllabus for information on grading.&nbsp; Turning in lab
+        assignments on time is required, without exception, and <span
+          style="font-style: italic;">all late deliveries will be
+          penalized</span>, <span style="font-style: italic;">regardless
+
+
+
+
+
+
+
+          of cause</span>.&nbsp; Submit your assignments to the
+        subversion repository according to the directions on the
+        syllabus page.</font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+        write these solutions in <i>any</i> programming language of
+        your choice.&nbsp; Our suggestion is now is not the time to
+        learn a new programming language along with the concepts
+        themselves.&nbsp; So our suggestion is to use whatever
+        programming language you&nbsp; know best.<br>
+      </font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><b><u>Lab 2</u></b>
+      &nbsp; <font color="#ff0000">Due: 3:00 pm, Thursday, January 21,
+        2027<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><u>System Setup
+        and Software Installation (Continued):</u>&nbsp; <font
+        size="-1"><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><big><span
+            style="font-weight: bold;">BACKGROUND</span>:</big><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;">Like
+        all programming problems, learning a new technology is not an
+        exercise in reading but rather an exercise in thinking and
+        typing.&nbsp; This lab is designed to help you install the
+        bitcoin core software we will be using throughout the
+        course.&nbsp; You will generally find the References section
+        below helpful in addition to the required and recommended
+        reading.&nbsp; <br>
+        <br>
+        This lab has no specific deliverable, and is not graded.<br>
+        <br>
+      </span></small><big><b><font size="-1"><big>WHAT YOU NEED TO DO:</big></font></b></big><br>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 1</span>:&nbsp; Installing the
+        Bitcoin Explorer toolset<br>
+      </small></p>
+    <font size="-1">For this, you will need to do several things to
+      prepare your machine for building Bitcoin Explorer.&nbsp; Again,
+      these instructions will be for the Mac.&nbsp; If you are running
+      Linux, the commands will be very similar, but, depending on your
+      particular flavor (e.g., ubuntu), you will likely need to run some
+      apt gets, but your installation will generally be simpler.&nbsp;
+      Skip down to "Install Bitcoin Explorer."&nbsp; Write piazza if you
+      have questions.<br>
+      <br>
+      On the Mac, the first thing to do is to make sure brew is
+      installed.<br>
+      <br>
+      Type:<br>
+      <br>
+      $ brew -v<br>
+      <br>
+      Hopefully, you will see something like this:<br>
+      <br>
+      Homebrew 2.0.6 <br>
+      Homebrew/homebrew-core (git revision 4516e; last commit
+      2019-04-01) <br>
+      <br>
+      If you don't, you'll need to install brew.&nbsp; Go <a
+        href="https://brew.sh">here</a> and follow the simple
+      instruction to "Install Homebrew".&nbsp; <br>
+      <br>
+      Now, install some brewskies.&nbsp; Do the following:<br>
+      <br>
+      brew install automake berkeley-db4 libtool miniupnpc openssl
+      pkg-config protobuf qt libevent python3 <br>
+      brew install boost <br>
+      brew install jq zmq wget <br>
+    </font><br>
+    <font size="-1"><font size="-1">For the above, although slightly
+        dated, you might find <a
+href="https://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/">this
+
+
+
+
+
+
+
+
+          site</a> somewhat helpful.<br>
+        <br>
+      </font>Next, you will need to make sure you have installed XCode's
+      common unix utilties.&nbsp; <br>
+      <br>
+      To do this, install xcode-select (<a
+href="http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/">this
+
+
+
+
+
+
+
+
+        site</a> may be helpful) with this command:<br>
+      <br>
+      xcode-select --install<br>
+      <br>
+      <hr>
+      <p> <em>STEP 1 Linux/Debian/Ubuntu/Xubuntu aptitude equivalent</em>
+      </p>
+      <pre># basic requirements
+apt-get install g++ python3 git
+apt-get install automake libtool pkg-config miniupnpc openssl      
+apt-get install libboost-all-dev                                   
+apt-get install curl
+apt-get install wget
+# more specific
+apt-get install libevent-dev                                       
+apt-get install jq                                                 
+apt-get install libzmq3-dev                                      
+# heavier and more specific
+apt-get install libdb5.3                                          
+apt-get install protobuf-compiler                                  
+apt-get install qtcreator 
+	  </pre>
+      <hr> <br>
+      <b><span style="font-weight: bold;">STEP 2</span>:&nbsp;</b><b><small>
+        </small>Install Bitcoin Explorer</b><br>
+      <br>
+      Download Bitcoin Explorer from the github site <a
+        href="https://github.com/libbitcoin/libbitcoin-explorer">here</a>.&nbsp;
+
+
+
+
+
+
+
+
+
+      Scroll down in the web page until you come to instructions on
+      installing.&nbsp; Note there are several ways to install, one,
+      building from scratch (instructions are there for Mac, Linux, and
+      Windoze), second, using brew to install (on Mac).&nbsp; Let's use
+      brew to install Bitcoin Explorer.&nbsp; (Linux/Windoze users
+      simply follow the instructions on the web page for your OS).&nbsp;
+      Mac users, execute:<br>
+      <br>
+      brew install bx<br>
+      <br>
+      If all goes well, type the following:<br>
+      <br>
+      bx | head<br>
+      <br>
+      You should see the following:<br>
+      <br>
+      Usage: bx COMMAND [--help]<br>
+      <br>
+      Version: 3.4.0<br>
+      <br>
+      and a list of the bx commands.&nbsp; That's all good.<br>
+      <br>
+      <hr>
+      <p> <em>STEP 2 Linux/Debian/Ubuntu/Xubuntu equivalent - compile
+          from source </em> </p>
+      <pre># install libbitcoin with one, big .sh install file.
+$ wget https://raw.githubusercontent.com/libbitcoin/libbitcoin/version3/install.sh
+$ chmod +x install.sh
+$ sudo   ./install.sh
+
+# ... then, install bx
+$ git clone https://github.com/libbitcoin/libbitcoin-explorer.git
+$ cd libbitcoin-explorer
+$    ./autogen.sh
+$    ./configure
+$    make
+$    sudo make install
+	  </pre>
+      <hr>
+      <!--
+# prerequisite: secp256k1
+$ git clone https://github.com/bitcoin/secp256k1
+$ cd secp256k1
+$    ./autogen.sh
+$    ./configure
+$    make
+$    sudo make install
+
+# now install libbitcoin
+$ git clone https://github.com/libbitcoin/libbitcoin-system.git
+$ cd libbitcoin-system
+$    ./autogen.sh
+$    ./configure
+$    make
+$    sudo make install
+$    sudo ldconfig
+
+# finally, install bx
+$ cd ..
+$ git clone https://github.com/libbitcoin/libbitcoin-explorer.git
+$ cd libbitcoin-explorer
+$    ./autogen.sh
+$    ./configure
+$    make
+$    sudo make install
+$    sudo ldconfig
+--> </font> <small><span style="font-family: Times New
+        Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><big><font
+          size="-1"><big><span style="font-weight: bold;">References</span>:</big></font></big></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+        find the following references helpful (in addition to the links
+        from previous labs):</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Installing
+
+
+
+
+
+
+
+
+
+
+        Bitcoin Core on ubuntu: <a
+          href="https://bitcoin.org/en/full-node#linux-instructions">https://bitcoin.org/en/full-node#linux-instructions</a><br>
+        Installing Bitcoin Core on Windoze:&nbsp; <a
+          href="https://bitcoin.org/en/full-node#windows-instructions">https://bitcoin.org/en/full-node#windows-instructions</a>
+        and&nbsp; <a
+href="https://www.deepdotweb.com/2017/05/05/tutorial-start-full-bitcoin-node-windows/">https://www.deepdotweb.com/2017/05/05/tutorial-start-full-bitcoin-node-windows/<br>
+        </a>Blockchain Information (Bitcoin): <a
+          href="https://blockchain.info">https://blockchain.info</a><br>
+        Coindesk Blockchain 101: <a
+          href="https://www.scribd.com/document/550754950/Blockchain-101-CoinDesk">https://www.scribd.com/document/550754950/Blockchain-101-CoinDesk</a><br>
+        Bitcoin Wiki:&nbsp; <a
+          href="https://en.bitcoin.it/wiki/Main_Page">https://en.bitcoin.it/wiki/Main_Page</a><br>
+        Bitcoin FAQ: <a href="https://en.bitcoin.it/wiki/Help:FAQ">https://en.bitcoin.it/wiki/Help:FAQ</a><br>
+        Bitcoin Developer’s Reference: <a
+          href="https://bitcoin.org/en/developer-reference">https://bitcoin.org/en/developer-reference</a><br>
+      </font></p>
+    <span style="font-weight: bold;"></span>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><b>Submission:</b><font
+        size="-1"><br>
+        <br>
+        For Labs:<br>
+        <br>
+        Each student should submit their LabN files and any supporting
+        materials to the repo. Please include a README text file that
+        contains any instructions or additional details for the TAs to
+        assist with grading.<br>
+        <br>
+        Setup:<br>
+        <br>
+        When you open the invitation URL in a browser tab, you will have
+        to complete the following steps:<br>
+        <br>
+        Github may ask you to grant permission for GitHub Classroom to
+        have access to your GitHub account. If you are asked this
+        question, you should say yes and grant access to Github
+        Classroom.<br>
+        <br>
+        You must click “Accept this assignment” or your repository will
+        not actually be created. Do not skip this step!<br>
+        <br>
+        If you run into any issues, please ask for help on Ed.<br>
+        <br>
+        <br>
+      </font></p>
+    <meta charset="utf-8">
+  </body>
+</html>
