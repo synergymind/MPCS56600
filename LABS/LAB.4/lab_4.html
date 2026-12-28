@@ -1,0 +1,548 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="JMS">
+    <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux
+      2.4.18-4custom i686) [Netscape]">
+    <title>MPCS_51221-Lab_4</title>
+  </head>
+  <body style="color: rgb(0, 0, 0); background-color: rgb(255, 255,
+    255);" vlink="#ff0000" link="#0000ff" alink="#000088">
+    <font style="font-family: Times New Roman,Times,serif;" size="+2">Lab
+
+
+
+
+
+
+
+
+
+
+
+
+      4 Details for MPCS 56600</font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Each
+lab
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        will consist of a small problem and details of how to proceed.
+        Each lab is intended to give every student hands-on experience
+        with the core concepts and technologies covered during the
+        course.&nbsp; A student may concentrate, as a team member, on
+        one technology over another for the final project, but labs are
+        designed to give each and every student exposure to all the
+        technologies that come into play.&nbsp; You need to submit labs
+        to the TAs for grading--see submission instructions below.&nbsp;
+        Generally, unless otherwise specified, you will have one week to
+        complete each assigned lab.</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">See
+the
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        syllabus for information on grading.&nbsp; Turning in lab
+        assignments on time is required, without exception, and <span
+          style="font-style: italic;">all late deliveries will be
+          penalized</span>, <span style="font-style: italic;">regardless
+
+
+
+
+
+
+
+
+
+
+
+
+
+          of cause</span>.&nbsp; Submit your assignments to the
+        subversion repository according to the directions on the
+        syllabus page.</font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        write these solutions in <i>any</i> programming language of
+        your choice.&nbsp; Our suggestion is now is not the time to
+        learn a new programming language along with the concepts
+        themselves.&nbsp; So our suggestion is to use whatever
+        programming language you&nbsp; know best.<br>
+      </font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><b><u>Lab 4</u></b>
+      &nbsp; <font color="#ff0000">Due: 3:00 pm, Thursday, February 5,
+        2026</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><u>Problem
+        1:&nbsp; Merkle Tree Algorithm laboratory:</u>&nbsp; <font
+        size="-1"><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><big><span
+            style="font-weight: bold;">BACKGROUND</span>:</big><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;">Like
+        all programming problems, learning a new technology is not an
+        exercise in reading but rather an exercise in thinking and
+        typing.&nbsp; This lab is designed to give you more hands-on
+        experience in some fundamental skills in cryptography.&nbsp; You
+        will generally find the References section below helpful in
+        addition to the required and recommended reading.&nbsp; </span></small><br>
+    <font size="-1"><span style="font-weight: bold;"></span></font>
+    <p style="font-family: Times New Roman,Times,serif;"><big><b><font
+            size="-1"><big>WHAT YOU NEED TO DO:</big></font></b></big><br>
+    </p>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 1</span>:</small> <br>
+    </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+
+
+
+
+
+
+
+
+
+
+
+
+
+        are to write a program in your programming language of choice
+        (Java/haskell/C#/python/Go/ruby, etc.) that implements a
+        tamper-proof Merkle Tree.&nbsp; Note these instructions depend
+        on your having successfully set up Mainnet and Testnet and that
+        the blocks have all been downloaded to your Mainnet environment
+        locally.&nbsp; You can verify this quite easily by typing (make
+        sure you have bitd-MAINNET running Mainnet):<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">$
+        bitc-MAINNET getblock
+        0000000000000221b9810493bdd20cf7a94f1a0bebdf1e470358dca521a8d8e6<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">and
+
+
+
+
+
+
+
+
+
+
+
+
+        see that you get a dump of that block (as opposed to an
+        error).&nbsp; It should look a lot like this (# confirmations
+        may vary, etc.):<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">{<br>
+        &nbsp; "hash":
+        "0000000000000221b9810493bdd20cf7a94f1a0bebdf1e470358dca521a8d8e6",<br>
+        &nbsp; "confirmations": 734058,<br>
+        &nbsp; "height": 199956,<br>
+        &nbsp; "version": 1,<br>
+        &nbsp; "versionHex": "00000001",<br>
+        &nbsp; "merkleroot": "<font color="#cc0000">2f327045dae1c11601f0c697b0a8829fe00093a234401aad7288bb5899a520da</font>",<br>
+        &nbsp; "time": 1348289602,<br>
+        &nbsp; "mediantime": 1348288419,<br>
+        &nbsp; "nonce": 3464708458,<br>
+        &nbsp; "bits": "1a05db8b",<br>
+        &nbsp; "target":
+        "00000000000005db8b0000000000000000000000000000000000000000000000",<br>
+        &nbsp; "difficulty": 2864140.507810974,<br>
+        &nbsp; "chainwork":
+        "00000000000000000000000000000000000000000000001ab8f059c23c15fd4c",<br>
+        &nbsp; "nTx": 14,<br>
+        &nbsp; "previousblockhash":
+        "000000000000056c6ebf3822a4ebe30a96f1eebcf5dc52fee7533c188102fd43",<br>
+        &nbsp; "nextblockhash":
+        "0000000000000037e18ab21acdc632ddb8eeb54ad613da23e49c848c61b83790",<br>
+        &nbsp; "strippedsize": 5388,<br>
+        &nbsp; "size": 5388,<br>
+        &nbsp; "weight": 21552,<br>
+        &nbsp; "tx": [<br>
+        <font color="#006600">&nbsp;&nbsp;&nbsp;
+          "770d158dc23c52b152775ca543cb85b757f62b831e3fea86e7672edfb62f9133",<br>
+          &nbsp;&nbsp;&nbsp;
+          "7449d01c662ecfcb44554def1ec1cb945e2b4db1c9856d2f943ddb07fc92527a",<br>
+          &nbsp;&nbsp;&nbsp;
+          "4a7c4edf7dadb73ebf29091f3d3c71cfe991af34729d417bf8c52d9b7d9f532f",<br>
+          &nbsp;&nbsp;&nbsp;
+          "33841e4e8392bf4d2645590c763e277f75f9705a6dc158a7bce06d0736b566d7",<br>
+          &nbsp;&nbsp;&nbsp;
+          "0dcea573df86832be09f5752cb158a5603d0bdacfb90de8afc85f9fb3e0bea88",<br>
+          &nbsp;&nbsp;&nbsp;
+          "ebffadfccdae539eedc0b1983d6f3c7885545bb5ccccd8dccec013ea8c19cefe",<br>
+          &nbsp;&nbsp;&nbsp;
+          "85b55d8e777f41b31bb5e674f61ac268daed3c5529b5c5d699920c3c328d3ace",<br>
+          &nbsp;&nbsp;&nbsp;
+          "d96410e960cbdb3e3f0c5cd53865078a4045168f459018ec0ed7b27d6d91b8e9",<br>
+          &nbsp;&nbsp;&nbsp;
+          "66489999d1406ca0ee7e198aaa0e004de8f1d06b212ef2879b7f3db948174a99",<br>
+          &nbsp;&nbsp;&nbsp;
+          "75565e7fc021d271b2fd1749841c3ce0e266a1b6de913c04240a55bf9f197022",<br>
+          &nbsp;&nbsp;&nbsp;
+          "b18efbafb95fc05e40a7c768b2b5aab17024d69d6f00e59746d0355e5122d35e",<br>
+          &nbsp;&nbsp;&nbsp;
+          "c3194be01d9b1371b05d225e8020af76762ccd0685f4c0fb35f8fd418a7c6a27",<br>
+          &nbsp;&nbsp;&nbsp;
+          "4f939d7c976d2336862fb5dba9674f20b6e5d462afb70aae81d2bd86a1e94640",<br>
+          &nbsp;&nbsp;&nbsp;
+          "ac6aea46443b0fdef58cb694cb7654424f40d5b476cec3a17767d709177a779e"<br>
+        </font>&nbsp; ]<br>
+        }<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+        may copy the <font color="#006600">transaction ids</font> for
+        that particular block from your output.&nbsp; There are 14
+        Transactions in that block (nTx), and they happen to be the same
+        transactions we discussed in class when reviewing Merkle
+        Trees.&nbsp; You can also obtain the transaction IDs by simply
+        copying the "tx" output from your screen and saving them to a
+        file.</font><br>
+      <font size="-1"><font size="-1"> </font></font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Once
+
+
+
+
+
+
+
+
+
+
+
+
+        you have the transactions, code your program such that it
+        creates a valid Merkle Tree that hashes to the Merkle Root in
+        the above image, namely:&nbsp; <br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">"<font
+          color="#cc0000">2f327045dae1c11601f0c697b0a8829fe00093a234401aad7288bb5899a520da</font>"
+        <br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><font
+          size="-1"><i>Make sure</i> you have read Chapter 9, "The
+          Blockchain", in Antonopolous.&nbsp; </font>See the example
+        merkle.cpp source file
+        (~mark/pub/56600/src.lecture/lecture.3/merklebuilder) for an
+        example of the algorithm to produce the tree.&nbsp; <br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">At
+
+
+
+
+
+
+
+
+
+
+
+
+        each stage of the hashing process, print out your progress,
+        (very, very) similar to <a href="mt.out">this output</a> (note
+        this output is <i>actual</i>, you may use it to prove your
+        code's solution at any tree depth).<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+
+
+
+
+
+
+
+
+
+
+
+
+        are free to design your program in any way you see fit as long
+        as the functions and/or classes produce the correct Merkle Root,
+        and the code you submit is not obtained off the internet or
+        through an AI tool (ChatGPT, DallE2, Base44, Claude,
+        etc.).&nbsp; Note you will have to mutz with big endian/little
+        endian transformations along the way to get to the actual Merkle
+        Root for this block, and we discussed this in the lecture when
+        we worked through the block.hashing.3.py example program (which
+        tackled block #2 on Mainnet).&nbsp; In some languages (Ruby,
+        Python), this will essentially involve reversing the binary
+        strings before and after hashing.&nbsp; See the References
+        section below and look through the example program
+        block.hashing.3.py for an example on how to do this (in python).
+        <br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 2</span>:</small> <br>
+    </p>
+    <font size="-1">Once you have a functioning Merkle Tree solution,
+      you are to write</font><small><span style="font-family: Times New
+        Roman,Times,serif;"><font color="#cc33cc"><span
+            style="font-weight: bold;"></span></font> a Merkle Path
+        proof function that takes in a new list (or dictionary...see
+        below) as a parameter, producing about log<sub>2</sub>(N)
+        32-byte hashes that constitute an authentication path.&nbsp; We
+        discussed proving in the lecture.&nbsp; See especially pages
+        255-256 of Antonopolous (3rd. ed.).&nbsp; This new list will
+        include ONLY (<i>the minimal set</i> of) those Transaction IDs <i>and/or</i>
+        parental Transaction Hashes that are necessary to prove
+        membership in the Merkle Tree for leaf Transaction ID
+        ebffadfccdae539eedc0b1983d6f3c7885545bb5ccccd8dccec013ea8c19cefe.&nbsp;
+        <br>
+        <br>
+        So, you are to prove that the <font color="#990000">maroon
+          transaction</font> below is in our Merkle Root (</span></small><small><span
+        style="font-family: Times New Roman,Times,serif;"><font
+          size="-1"><font color="#cc0000">2f327045dae1c11601f0c697b0a8829fe00093a234401aad7288bb5899a520da<font
+              color="#000000">)</font></font></font>:<br>
+      </span></small><br>
+    <small><span style="font-family: Times New Roman,Times,serif;"><font
+          size="-1"> "tx": [<br>
+          &nbsp;&nbsp;&nbsp;
+          "770d158dc23c52b152775ca543cb85b757f62b831e3fea86e7672edfb62f9133",<br>
+          &nbsp;&nbsp;&nbsp;
+          "7449d01c662ecfcb44554def1ec1cb945e2b4db1c9856d2f943ddb07fc92527a",<br>
+          &nbsp;&nbsp;&nbsp;
+          "4a7c4edf7dadb73ebf29091f3d3c71cfe991af34729d417bf8c52d9b7d9f532f",<br>
+          &nbsp;&nbsp;&nbsp;
+          "33841e4e8392bf4d2645590c763e277f75f9705a6dc158a7bce06d0736b566d7",<br>
+          &nbsp;&nbsp;&nbsp;
+          "0dcea573df86832be09f5752cb158a5603d0bdacfb90de8afc85f9fb3e0bea88",<br>
+          &nbsp;&nbsp;&nbsp; "<font color="#990000">ebffadfccdae539eedc0b1983d6f3c7885545bb5ccccd8dccec013ea8c19cefe</font>",<br>
+          &nbsp;&nbsp;&nbsp;
+          "85b55d8e777f41b31bb5e674f61ac268daed3c5529b5c5d699920c3c328d3ace",<br>
+          &nbsp;&nbsp;&nbsp;
+          "d96410e960cbdb3e3f0c5cd53865078a4045168f459018ec0ed7b27d6d91b8e9",<br>
+          &nbsp;&nbsp;&nbsp;
+          "66489999d1406ca0ee7e198aaa0e004de8f1d06b212ef2879b7f3db948174a99",<br>
+          &nbsp;&nbsp;&nbsp;
+          "75565e7fc021d271b2fd1749841c3ce0e266a1b6de913c04240a55bf9f197022",<br>
+          &nbsp;&nbsp;&nbsp;
+          "b18efbafb95fc05e40a7c768b2b5aab17024d69d6f00e59746d0355e5122d35e",<br>
+          &nbsp;&nbsp;&nbsp;
+          "c3194be01d9b1371b05d225e8020af76762ccd0685f4c0fb35f8fd418a7c6a27",<br>
+          &nbsp;&nbsp;&nbsp;
+          "4f939d7c976d2336862fb5dba9674f20b6e5d462afb70aae81d2bd86a1e94640",<br>
+          &nbsp;&nbsp;&nbsp;
+          "ac6aea46443b0fdef58cb694cb7654424f40d5b476cec3a17767d709177a779e"<br>
+          &nbsp; ]<br>
+        </font><br>
+        To do this, first, determine what Transaction IDs will be
+        necessary to minimally validate the transaction (usually a
+        sibling leaf node plus sibling parents).&nbsp; Then, identify
+        which parent Hashes must be <i>provided</i> to enable
+        additional hashing as we validate up the tree to the root, and
+        which parent Hashes you do not need that you can <i>calculate</i>
+        on your way up to the Merkle root.&nbsp; Remember,&nbsp; you are
+        trying to provide a minimalist set of hashes to get to the
+        Merkle root.<br>
+        <br>
+        We will leave it to you to come up with some method of
+        distinguishing the depth level of your list or dictionary, so
+        you will know at what parental depth a <i>given</i> hash
+        is.&nbsp; If you use a dictionary, the key could be the hash and
+        the "value" could be the depth...just one of <i>many</i> <i>possible</i>
+        solutions.&nbsp; You may "hard-code" the hashes which are
+        required to be "given".<br>
+      </span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><big><font
+          size="-1"><big><span style="font-weight: bold;">References</span>:</big></font></big></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        find the following references helpful (in addition to the links
+        from previous labs):<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><a
+href="https://developer.bitcoin.org/reference/block_chain.html#merkle-trees">Bitcoin.org
+
+
+          on Merkle Trees</a><br>
+        <a href="https://en.bitcoinwiki.org/wiki/Merkle_tree">Another
+          Wiki on Merkle Trees<br>
+        </a><a href="https://en.wikipedia.org/wiki/Merkle_tree">Wikipedia
+
+
+
+
+
+
+
+
+
+
+
+
+          Article</a> on Merkle Trees</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">On
+
+
+
+
+
+
+
+
+
+
+
+
+        Endianness:<br>
+        <a href="http://learnmeabitcoin.com/glossary/little-endian">Learn
+
+
+
+
+
+
+
+
+
+
+
+
+          me a bitcoin discussion</a><br>
+        <a href="https://en.bitcoin.it/wiki/Block_hashing_algorithm">Bitcoin
+
+
+
+
+
+
+
+
+
+
+
+
+          Wiki discussion</a><br>
+        <a
+          href="https://bitcoin.org/en/developer-reference#hash-byte-order">Bitcoin
+
+
+
+
+
+
+
+
+
+
+
+
+          Developer discussion</a><br>
+        <a
+          href="https://github.com/bitcoin-dot-org/bitcoin.org/issues/580">Github
+
+
+
+
+
+
+
+
+
+
+
+
+          discussion</a><br>
+        <a
+          href="https://phoxis.org/2010/01/28/little-big-endian-conversion/">Another
+
+
+
+
+
+
+
+
+
+
+
+
+          description</a><br>
+      </font></p>
+    <font size="-1"><span style="font-weight: bold;"></span></font><b>Submission:</b><font
+      size="-1"><br>
+      <br>
+      For Labs:<br>
+      <br>
+      Each student should submit their LabN files and any supporting
+      materials to the repo. Please include a README text file that
+      contains any instructions or additional details for the TAs to
+      assist with grading.<br>
+      <br>
+      Setup:<br>
+      <br>
+      When you open the invitation URL in a browser tab, you will have
+      to complete the following steps:<br>
+      <br>
+      Github may ask you to grant permission for GitHub Classroom to
+      have access to your GitHub account. If you are asked this
+      question, you should say yes and grant access to Github Classroom.<br>
+      <br>
+      You must click “Accept this assignment” or your repository will
+      not actually be created. Do not skip this step!<br>
+      <br>
+      If you run into any issues, please ask for help on Ed.<br>
+      <br>
+    </font>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+Number of Branches at Depth 4 is 14
+
+Branch 1 is 770d158dc23c52b152775ca543cb85b757f62b831e3fea86e7672edfb62f9133
+Branch 2 is 7449d01c662ecfcb44554def1ec1cb945e2b4db1c9856d2f943ddb07fc92527a
+Branch hash is b'7bb01ab914b2307d6b5030a035b73401404c2e26cd5127b2571efc439fa1c7d6'
+
+Branch 3 is 4a7c4edf7dadb73ebf29091f3d3c71cfe991af34729d417bf8c52d9b7d9f532f
+Branch 4 is 33841e4e8392bf4d2645590c763e277f75f9705a6dc158a7bce06d0736b566d7
+Branch hash is b'6eee1d7fe684055e3874daf0e9075a5ec90f7f18ed608ba9f4fa13e97110f4e3'
+
+Branch 5 is 0dcea573df86832be09f5752cb158a5603d0bdacfb90de8afc85f9fb3e0bea88
+Branch 6 is ebffadfccdae539eedc0b1983d6f3c7885545bb5ccccd8dccec013ea8c19cefe
+Branch hash is b'51db3ffbbf93da544395338c555c10a8dc91fd2b0493a20a19e622cff0ef1348'
+
+Branch 7 is 85b55d8e777f41b31bb5e674f61ac268daed3c5529b5c5d699920c3c328d3ace
+Branch 8 is d96410e960cbdb3e3f0c5cd53865078a4045168f459018ec0ed7b27d6d91b8e9
+Branch hash is b'5bc185649d2b5f523166c4b34d0ad0e204d33e33b221a96571cf2d44a25f7a5a'
+
+Branch 9 is 66489999d1406ca0ee7e198aaa0e004de8f1d06b212ef2879b7f3db948174a99
+Branch 10 is 75565e7fc021d271b2fd1749841c3ce0e266a1b6de913c04240a55bf9f197022
+Branch hash is b'c6557f9945c9a33bbaebcd45e7ff4523b7f13edbc6c2cda3c91768c0dd73d5af'
+
+Branch 11 is b18efbafb95fc05e40a7c768b2b5aab17024d69d6f00e59746d0355e5122d35e
+Branch 12 is c3194be01d9b1371b05d225e8020af76762ccd0685f4c0fb35f8fd418a7c6a27
+Branch hash is b'6e96b281bf85e14d0ce41ba34d27461eba040128772ea3e530aacf8b18f30049'
+
+Branch 13 is 4f939d7c976d2336862fb5dba9674f20b6e5d462afb70aae81d2bd86a1e94640
+Branch 14 is ac6aea46443b0fdef58cb694cb7654424f40d5b476cec3a17767d709177a779e
+Branch hash is b'b68cdb3335dc337dc17e7b934273b99ae3390145ced52caf4e60765ca9368c30'
+
+Completed Depth 4
+#################################################################################
+Number of Branches at Depth 3 is 7
+
+Branch 1 is b'7bb01ab914b2307d6b5030a035b73401404c2e26cd5127b2571efc439fa1c7d6'
+Branch 2 is b'6eee1d7fe684055e3874daf0e9075a5ec90f7f18ed608ba9f4fa13e97110f4e3'
+Branch hash is b'8cc1894dc111077fa69c7a11489f6ca24d1d3a8e5827f6cede1ceae4746f7fba'
+
+Branch 3 is b'51db3ffbbf93da544395338c555c10a8dc91fd2b0493a20a19e622cff0ef1348'
+Branch 4 is b'5bc185649d2b5f523166c4b34d0ad0e204d33e33b221a96571cf2d44a25f7a5a'
+Branch hash is b'2cfda81f66bdbecc3b9bc8743e2bc81bd4b64a2b83d7f1e6ebff887ae1b23227'
+
+Branch 5 is b'c6557f9945c9a33bbaebcd45e7ff4523b7f13edbc6c2cda3c91768c0dd73d5af'
+Branch 6 is b'6e96b281bf85e14d0ce41ba34d27461eba040128772ea3e530aacf8b18f30049'
+Branch hash is b'0e247bd51c193eeece5eb053b16a51d6498b0b959fc31e1bcf43cac9307f1dc4'
+
+Branch 7 is b'b68cdb3335dc337dc17e7b934273b99ae3390145ced52caf4e60765ca9368c30'
+Unbalanced Branch 7 is self-hashed to yield: b'43fe94c36141f6ccb75643e0cb5a23ce7d2880e710513c7bee3104cbe28ea63f'
+Completed Depth 3
+#################################################################################
+Number of Branches at Depth 2 is 4
+
+Branch 1 is b'8cc1894dc111077fa69c7a11489f6ca24d1d3a8e5827f6cede1ceae4746f7fba'
+Branch 2 is b'2cfda81f66bdbecc3b9bc8743e2bc81bd4b64a2b83d7f1e6ebff887ae1b23227'
+Branch hash is b'affbc1de27dd811a3ad48da7cf0212821612c165cefb2ec44069d4816e9d12b3'
+
+Branch 3 is b'0e247bd51c193eeece5eb053b16a51d6498b0b959fc31e1bcf43cac9307f1dc4'
+Branch 4 is b'43fe94c36141f6ccb75643e0cb5a23ce7d2880e710513c7bee3104cbe28ea63f'
+Branch hash is b'f2a82ae8a6dde6bcf325d12e91aedb3dbcd511a9f67f3ab58e67b0270c059328'
+
+Completed Depth 2
+#################################################################################
+Number of Branches at Depth 1 is 2
+
+Branch 1 is b'affbc1de27dd811a3ad48da7cf0212821612c165cefb2ec44069d4816e9d12b3'
+Branch 2 is b'f2a82ae8a6dde6bcf325d12e91aedb3dbcd511a9f67f3ab58e67b0270c059328'
+Branch hash is b'2f327045dae1c11601f0c697b0a8829fe00093a234401aad7288bb5899a520da'
+
+Completed Depth 1
+#################################################################################
+
+FINAL MERKLE ROOT AT DEPTH 0: 
+
+2f327045dae1c11601f0c697b0a8829fe00093a234401aad7288bb5899a520da
+
