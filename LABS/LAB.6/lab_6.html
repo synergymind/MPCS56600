@@ -1,0 +1,451 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="JMS">
+    <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux
+      2.4.18-4custom i686) [Netscape]">
+    <title>MPCS_51221-Lab_6</title>
+  </head>
+  <body style="color: rgb(0, 0, 0); background-color: rgb(255, 255,
+    255);" vlink="#ff0000" link="#0000ff" alink="#000088">
+    <font style="font-family: Times New Roman,Times,serif;" size="+2">Lab
+
+
+
+
+
+
+
+
+
+      6 Details for MPCS </font><font style="font-family: Times New
+      Roman,Times,serif;" size="+2">56600</font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Each
+lab
+
+
+
+
+
+
+
+
+
+
+
+        will consist of a small problem and details of how to proceed.
+        Each lab is intended to give every student hands-on experience
+        with the core concepts and technologies covered during the
+        course.&nbsp; A student may concentrate, as a team member, on
+        one technology over another for the final project, but labs are
+        designed to give each and every student exposure to all the
+        technologies that come into play.&nbsp; You need to submit labs
+        to the TAs for grading--see submission instructions below.&nbsp;
+        Generally, unless otherwise specified, you will have one week to
+        complete each assigned lab.</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">See
+the
+
+
+
+
+
+
+
+
+
+
+
+        syllabus for information on grading.&nbsp; Turning in lab
+        assignments on time is required, without exception, and <span
+          style="font-style: italic;">all late deliveries will be
+          penalized</span>, <span style="font-style: italic;">regardless
+
+
+
+
+
+
+
+
+
+
+          of cause</span>.&nbsp; Submit your assignments to the
+        subversion repository according to the directions on the
+        syllabus page.</font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+        write these solutions in <i>any</i> programming language of
+        your choice.&nbsp; Our suggestion is now is not the time to
+        learn a new programming language along with the concepts
+        themselves.&nbsp; So our suggestion is to use whatever
+        programming language you&nbsp; know best.<br>
+      </font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><b><u>Lab 6</u></b>
+      &nbsp; <font color="#ff0000">Due: 3:00 pm, Thursday, February 18,
+        2027</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><u>Problem
+        1:&nbsp; Cryptocurrency and Mining:</u>&nbsp; <font size="-1"><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><big><span
+            style="font-weight: bold;">BACKGROUND</span>:</big><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;">Like
+        all programming problems, learning a new technology is not an
+        exercise in reading but rather an exercise in thinking and
+        typing.&nbsp; This lab is designed to give you more hands-on
+        experience in some fundamental skills involved in mining
+        cryptocurrencies.&nbsp; You will generally find the References
+        section below helpful in addition to the required and
+        recommended reading.&nbsp; You should be especially aware of
+        Antonopoulos's chapter 10 on <i>Mining and Consensus</i>.<br>
+        <br>
+        In this lab, you will add a cryptocurrency and mining to your
+        blockchain.&nbsp; You will be building on your code from Lab 5.<br>
+      </span></small> <font size="-1"><span style="font-weight: bold;"></span></font>
+    <p style="font-family: Times New Roman,Times,serif;"><big><b><font
+            size="-1"><big>WHAT YOU NEED TO DO:</big></font></b></big><br>
+    </p>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 1</span>:<br>
+      </small><small><br>
+        You may have noticed that in the last lab, the blockchain
+        magically got created by just adding new transactions.&nbsp; We
+        are going to modify that in this lab, to make it a tad bit more
+        realistic.<br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small>First,
+        you will need to think up a name for your new cryptocurrency you
+        will be mining on your blockchain.&nbsp; You can't call it
+        bitcoin or ether or any other existent cryptocurrency.&nbsp;
+        Barring that, there are no rules.&nbsp; You could call it
+        "Barbaracoin" or "Yapstone" or "Foolsgold" or "Capnjack" or
+        whatever you'd like.&nbsp; You will create a Miner class (see
+        below).&nbsp; Your Miner will take newly-created transactions
+        and collect transactions into blocks.&nbsp; Each new block will
+        include a "coinbase" transaction that creates "Barbaracoins" (or
+        whatever).&nbsp; The naming of your cryptocurrency is entirely
+        up to you.&nbsp; Have fun.<br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small>Your
+        cryptocurrency should be denominated in fractional form (similar
+        to <i>satoshis</i> in bitcoin), and we will keep it
+        simple:&nbsp; you will need to denominate your cryptocurrency in
+        1/1000s (milli-coins).&nbsp; So, as an example, 1 "Barbarinsky"
+        is 10<sup>-3</sup>, or 0.001, "Barbaracoins".&nbsp; You get the
+        idea.&nbsp; You will use the fractional form when designating
+        the Value of an Output (see below).&nbsp; <br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small>You are
+        to create a new class/structure called TxnMemoryPool, which can
+        of any type you wish, but a simple list of Transaction
+        objects/structures will do (order is unimportant), and this will
+        store your transactions in memory during processing.&nbsp; Note
+        you will no longer be automatically adding transactions to
+        blocks on creation of the transactions.&nbsp; Rather, you will
+        add them to the TxnMemoryPool on creation.&nbsp; This will <i>simulate</i>
+        receiving them from the network.&nbsp; <br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small>If you
+        plan to use multiple threads, you should set up a method or
+        function that creates a new unique transaction every 1-10
+        seconds (if using threads, you can make this decision as you
+        progress through your testing) and adds each new transaction to
+        the TxnMemoryPool.&nbsp; If you plan not to use multiple
+        threads, you may simply pre-create 91 new transactions and add
+        them to your TxnMemoryPool <i>before</i> beginning mining,
+        which may prove easier.&nbsp; You should modify your blockchain
+        code code there is a new MAX_TXNS field, which is the maximum
+        number of transactions per block.&nbsp; You should set this to
+        10 (including the coinbase transaction).&nbsp; So 9 transactions
+        + 1 coinbase transaction = 10 Max.<br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small>If
+        you're wondering what in the world will go in your inputs and
+        outputs, you might remember that even a SHA-256 hash of a single
+        character, such as 'a', will <i>always</i> result in a 256-bit,
+        32-byte hash, every time, <i>ad infinitum</i>.&nbsp; This means
+        that you could simply stuff a hash of the current
+        timestamp+some_randomly_generated_number into the inputs, and no
+        one will be the wiser.&nbsp; Again, we are not concerning
+        ourselves at this point with "connecting-up" the outputs to the
+        inputs.&nbsp; Now, speaking of outputs, it's time now to create
+        a more formal definition of an output:&nbsp; an Output
+        class/structure.&nbsp; Let's make our new Output look like this:<br>
+      </small></p>
+    <img src="Output.png" alt="" height="278" width="270">
+    <p style="font-family: Times New Roman,Times,serif;"><small>Note
+        that it is up to you to determine the best "decimal" format for
+        your particular language.&nbsp; That may be a Decimal object
+        (serialized), or an int (knowing that any Value is denominated
+        in 1/1000s of your currency), etc.&nbsp; That's your call.&nbsp;
+        So if you placed a "1500" in your Value, that would mean 1.5
+        "Barbaracoins" (or "CapnJacks", etc.).&nbsp; At this point, you
+        can put anything you want in the string Script.&nbsp; See above
+        conversation on inputs.<br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><small><b>STEP
+          2:</b><br>
+        <br>
+        You will create a new Miner class/function, that will go through
+        the TxnMemoryPool (which will eventually be growing at a steady
+        rate), and your Miner will attempt to create a block whose
+        Blockhash is less than the target you will set.&nbsp; In this
+        lab, our target will be calculated as:<br>
+      </small></p>
+    <p style="font-family: Times New Roman,Times,serif;"><sub>Target = <i>coefficient</i>
+        * 2</sub><font size="-1"><sup>(0x8 * (<i>exponent</i> – 0x3))</sup></font><br>
+      <font size="-1"><br>
+        Your Header.Bits (for all blocks) will <i>default</i> to </font><font
+        size="-1"><font size="-1">0x207fffff</font>, with is the
+        difficulty bits for Regtest.&nbsp; This means that your <i>coefficient</i>
+        will be '0x7fffff' and your <i>exponent</i> will be
+        '0x20'.&nbsp; Note that this is just a starting default.&nbsp;
+        It's designed to make mining a <i>slight</i> challenge but
+        nothing you're going to spend eternity waiting on (on
+        average...your mileage may vary...).&nbsp; Feel free to adjust
+        your bits in order to play around with different levels of
+        difficulty if you get bored.&nbsp; In our case for this lab, you
+        will not need to worry about automatically adjusting the mining
+        difficulty.&nbsp; For example, for a little more challenge, you
+        could try the difficulty bits value used on Testnet:&nbsp;
+        0x1d00ffff.&nbsp; When you are done experimenting, you will want
+        to reset your Header.Bits to the default of </font><font
+        size="-1"><font size="-1">0x207fffff</font></font><font
+        size="-1"><font size="-1"> for final submission</font>.<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">As
+
+
+
+
+
+
+
+
+
+        you build your candidate blocks, keep in mind you will need a
+        coinbase transaction as the first transaction in each of the
+        blocks.&nbsp; This coinbase transaction will create an amount of
+        your cryptocurrency that is also up to you.&nbsp; You could
+        follow the bitcoin model and start out with 50 bitcoins, or you
+        could be more or less generous.&nbsp; That's entirely up to you.<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Hopefully
+
+
+
+
+
+
+
+
+
+        you adequately encapsulated the creation of the genesis block in
+        your blockchain.<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Beyond
+
+
+
+
+
+
+
+
+
+        this, nothing much changes from Lab 5.&nbsp; And as usual,
+        unless specified, everything else is up to you.<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><b>STEP
+
+
+
+
+
+
+
+
+
+          3:</b><br>
+        <br>
+        You are to write a test case (can be a simple main function or
+        an actual test harness from a framework) in which you run your
+        new Blockchain mining.&nbsp; You will create a new Blockchain
+        and by doing so you will create your genesis block.&nbsp; After
+        mining the transactions in the TxnMemoryPool, print out the
+        block height of the tip of the chain.<br>
+        <br>
+        Submit all code and related files (if any) as specified below.<br>
+        <br>
+        Finally, and importantly, you are of course free, and
+        encouraged, to look at the actual bitcoin source code for
+        mining.&nbsp; But remember, your submission had best not closely
+        resemble any of that source in such a way that it would indicate
+        direct copying.<br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;"><font
+          color="#cc33cc"><span style="font-weight: bold;"></span></font></span></small><big><font
+        size="-1"><big><span style="font-weight: bold;">References</span>:</big></font></big>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+        find the following references helpful (in addition to the links
+        from previous labs):</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">The
+
+
+
+
+
+
+
+
+
+        <a href="https://en.bitcoin.it/wiki/Target">Bitcoinwiki Article
+          on Target</a><br>
+        The <a href="https://en.bitcoin.it/wiki/Difficulty">Bitcoinwiki
+          on Difficulty</a><br>
+        Bit-Ish Data Article on Building a Blockchain:&nbsp; <a
+href="https://bigishdata.com/2017/11/13/how-to-build-a-blockchain-part-4-1-bitcoin-proof-of-work-difficulty-explained/">Difficulty
+
+
+
+
+
+
+
+
+
+          Explained<br>
+          freeCodeCamp </a><a
+href="https://medium.freecodecamp.org/how-bitcoin-mining-really-works-38563ec38c87">Article
+
+
+
+
+
+
+
+
+
+          on Mining</a><br>
+        The <a
+          href="https://en.bitcoin.it/wiki/Block_hashing_algorithm">Bitcoinwiki
+
+
+
+
+
+
+
+
+
+          Page on Block Hashing Algorithm</a><br>
+        <a
+href="https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/"><font
+            size="-1">The </font></a><font size="-1"><a
+            href="https://en.bitcoin.it/wiki/Transaction">Bitcoinwiki
+            Page on Transactions</a><br>
+          The <a href="https://en.bitcoin.it/wiki/Raw_Transactions">Bitcoinwiki
+
+
+
+
+
+
+
+
+
+            Page on Raw Transactions</a><br>
+          The <a href="https://en.bitcoin.it/wiki/Block">Bitcoinwiki
+            Page on Blocks</a><br>
+        </font><font size="-1"><a
+            href="https://github.com/philipperemy/my-first-bitcoin-miner">Sample
+
+
+
+
+
+
+
+
+
+            program</a> that mines<br>
+          Bitcoin Developer Reference on <a
+            href="https://bitcoin.org/en/developer-reference#target-nbits">Target
+
+
+
+
+
+
+
+
+
+          </a><br>
+          Stack Exchange <a
+href="https://bitcoin.stackexchange.com/questions/8031/what-are-bitcoin-miners-really-solving">conversation
+
+
+
+
+
+
+
+
+
+            on mining</a><br>
+        </font><a
+href="https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/"><font
+            size="-1"> </font></a> </font></p>
+    <b>Submission:</b><font size="-1"><br>
+      <br>
+      For Labs:<br>
+      <br>
+      Each student should submit their LabN files and any supporting
+      materials to the repo. Please include a README text file that
+      contains any instructions or additional details for the TAs to
+      assist with grading.<br>
+      <br>
+      Setup:<br>
+      <br>
+      When you open the invitation URL in a browser tab, you will have
+      to complete the following steps:<br>
+      <br>
+      Github may ask you to grant permission for GitHub Classroom to
+      have access to your GitHub account. If you are asked this
+      question, you should say yes and grant access to Github Classroom.<br>
+      <br>
+      You must click “Accept this assignment” or your repository will
+      not actually be created. Do not skip this step!<br>
+      <br>
+      If you run into any issues, please ask for help on Ed.<br>
+      <br>
+    </font>
+  </body>
+</html>
