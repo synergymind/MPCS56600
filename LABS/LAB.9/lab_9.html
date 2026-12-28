@@ -1,0 +1,1104 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="JMS">
+    <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux
+      2.4.18-4custom i686) [Netscape]">
+    <title>MPCS_51221-Lab_9</title>
+  </head>
+  <body style="color: rgb(0, 0, 0); background-color: rgb(255, 255,
+    255);" vlink="#ff0000" link="#0000ff" alink="#000088">
+    <font style="font-family: Times New Roman,Times,serif;" size="+2">Lab
+
+
+
+
+
+
+
+
+
+
+
+
+      9 Details for MPCS </font><font style="font-family: Times New
+      Roman,Times,serif;" size="+2">56600</font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Each
+lab
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        will consist of a small problem and details of how to proceed.
+        Each lab is intended to give every student hands-on experience
+        with the core concepts and technologies covered during the
+        course.&nbsp; A student may concentrate, as a team member, on
+        one technology over another for the final project, but labs are
+        designed to give each and every student exposure to all the
+        technologies that come into play.&nbsp; You need to submit labs
+        to the TAs for grading--see submission instructions below.&nbsp;
+        Generally, unless otherwise specified, you will have one week to
+        complete each assigned lab.</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">See
+the
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        syllabus for information on grading.&nbsp; Turning in lab
+        assignments on time is required, without exception, and <span
+          style="font-style: italic;">all late deliveries will be
+          penalized</span>, <span style="font-style: italic;">regardless
+
+
+
+
+
+
+
+
+
+
+
+
+
+          of cause</span>.&nbsp; Submit your assignments to the
+        subversion repository according to the directions on the
+        syllabus page.</font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><b><u>Lab 9</u></b>
+      &nbsp; <font color="#ff0000"><font color="#ff0000">Due</font></font><font
+        color="#ff0000"><font size="-1"><font size="-1"><font
+              color="#ff0000">: </font></font></font></font><font
+        color="#ff0000"><font color="#ff0000">3:00 pm, Thursday, March
+          11, 2027&nbsp;</font></font><font color="#ff0000"> </font></p>
+    <font size="-1"><font size="-1">
+        <p style="font-family: Times New Roman,Times,serif;"><u>Problem
+            1:&nbsp; Distributing your Blockchain using Docker
+            Networking and Docker Compose:</u>&nbsp; <br>
+        </p>
+      </font></font><font size="-1"><font size="-1"> <small><span
+            style="font-family: Times New Roman,Times,serif;"></span></small>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"><big><span style="font-weight: bold;">BACKGROUND</span>:</big><br>
+          </font></p>
+        <small><span style="font-family: Times New Roman,Times,serif;">Like
+
+
+
+
+
+
+
+
+
+
+
+
+
+            all programming problems, learning a new technology is not
+            an exercise in reading but rather an exercise in thinking
+            and typing.&nbsp; This lab is designed to give you&nbsp;
+            hands-on experience in some fundamental skills involved in
+            Docker containerization.&nbsp; You will generally find the
+            References section below helpful in addition to the required
+            and recommended reading.&nbsp; When we talk about "Docker",
+            we are talking specifically about the Stable Community
+            Edition of Docker, which is the version we will be using in
+            this class.&nbsp; The Stable Community Edition provides the
+            basic container engine and built-in orchestration,
+            networking, and security.<br>
+            <br>
+            In this lab problem, you will distribute your blockchain
+            across multiple Docker containers and have them all
+            inter-communicate in terms of broadcasting transactions and
+            mining blocks.&nbsp; <br>
+          </span></small> <font size="-1"><span style="font-weight:
+            bold;"></span></font>
+        <p style="font-family: Times New Roman,Times,serif;"><big><b><font
+                size="-1"><big>WHAT YOU NEED TO DO:<br>
+                </big></font></b></big></p>
+        <font size="-1">First, let's just pause for a moment and
+          understand where you are and where you are going.&nbsp; Right
+          now, through Lab 8 you have a program (or two) that (a)
+          generates new transactions and adds them to your blockchain
+          and (b) mines them.&nbsp; All you're going to do here is
+          distribute this program so that the same program runs on
+          multiple Docker containers ("full node peers"), so that
+          multiple transactions are coming from multiple containers, and
+          multiple containers are mining the transactions they hear
+          about.<br>
+          <br>
+          Make sure you have read and understood the implications of
+          Chapter 8, <i>The Bitcoin Network</i>, of Antonopoulos.<br>
+          <br>
+          As usual, anything not specifically prescribed or proscribed
+          in the following instructions is left to your discretion (aka
+          creative license) as to exactly how to implement.<br>
+          <br>
+          <b>Details</b>:<br>
+          <br>
+          The first thing you will need to decide is what distributed
+          communication mechanism you are going to use.&nbsp; Of course,
+          you can choose to simply work with raw sockets.&nbsp; This
+          will prove engaging but also challenging, as you may have to
+          worry about endianness, structural boundaries, string
+          termination, communication faults, and all sorts of other
+          things that may come into play.&nbsp; That said, communicating
+          over raw sockets requires nothing other than your programming
+          language and its libraries.<br>
+          <br>
+          The other options include Java RMI, Google gRPC, Windows
+          Communication Foundation WCF/.NET, or any other mechanism you
+          wish (you may NOT choose a shared file system such as NFS,
+          etc., where you only really have a "single" blockchain that
+          every peer jointly "sees") that will allow for the exchange of
+          serialized "string" of data over the network between
+          containers.&nbsp; The exact mechanism of data sharing is
+          entirely up to you, but in general, you will need to be able
+          to serialize your transactions into some form of "byte
+          stream", and transmit that stream between
+          containers.&nbsp;&nbsp;&nbsp; Using a mechanism such as gRPC
+          or RMI will go a long way towards simplifying the handling of
+          the serialization of your data.&nbsp; Note your mileage may
+          vary when trying to serialize an actual Transaction object as
+          opposed to a simple string.&nbsp; This will be left to you to
+          ponder.&nbsp; That said, the only thing you will really need
+          to transfer are Transactions and Blocks and a few handshaking
+          structures.<br>
+          <br>
+          <b>Vocabulary</b>:&nbsp; When we speak of a "Node" below, we
+          mean a Docker container.&nbsp; When we speak of a "Full Node",
+          we mean a docker container <i>run</i><i>ning </i><i>an
+            instance</i> of your Blockchain Mining Software you produced
+          for Lab 8, now newly <i>distributed</i> (as described below)<br>
+        </font>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 1 (Time T<sub>0</sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1"> Figure out what default port your bitcoin
+          network will establish initial communication over, ie, the
+          handshake port.&nbsp; You can use any ephemeral PORT, such as
+          58333 (bitcoin's default for Mainnet is 8333), or 12345,
+          etc.&nbsp; Your choice.&nbsp; <br>
+          <br>
+          In one docker container, run a docker container whose "--name"
+          is "DNS_SEED", which will contain a program (<b><i>Registrar</i></b>)
+          which will listen on the ephemeral PORT you have chosen (e.g.,
+          58333, 12345, etc.), i.e., whose only job is to listen for
+          incoming connections (via whatever technology you are using
+          for network connections--raw sockets, RMI, WCF, gRPC,
+          etc.).&nbsp; </font><font size="-1">For your docker image,
+          you are free to chose any docker image base that makes sense
+          to you, an ubuntu-based image is always a good bet.<br>
+        </font><br>
+        <font size="-1"><font size="-1"><img src="T0.png" alt=""
+              height="213" width="311" align="top"></font><br>
+        </font><font size="-1"><br>
+          &nbsp;</font><br>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 2 (Time T<sub>1</sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                  size="-1"><font size="-1">Each Full Node <i>runs</i>
+                    in a docker container that is linked to the DNS_SEED
+                    node in its docker run command (--link DNS_SEED).<br>
+                    <br>
+                  </font></font></font></font></font>The <b><i>Registrar</i></b>
+          program running in the DNS_SEED node does not actually have to
+          be running your blockchain mining software (a Full Node)...it
+          can be a simple <i>network server</i> (running RMI, gRPC,
+          WCF, raw socket) whose job it is to listen (on your ephemeral
+          PORT) for incoming connections and to return a list of {0...1}
+          "Full Nodes" on your coin network that have <i>already
+            registered</i> with the <b><i>Regist</i></b><b><i>rar</i></b>
+          program running on the DNS_SEED node.&nbsp; Note that the
+          first Full Node that registers (at time T<sub>1</sub>) will
+          receive null/0 nodes back from the DNS_SEED; however, its own
+          IP address will have been registered with the DNS_SEED.&nbsp;
+          You can think of the DNS_</font><font size="-1"><font
+            size="-1">SEED</font> node as acting as if it is a DNS
+          service.&nbsp; A Full Node (such as Node A) as we are
+          describing it is a <i> distributed</i> version of your
+          blockchain mining software you developed for Lab 8.&nbsp; </font><font
+          size="-1"><br>
+          <br>
+          <img src="T1.png" alt="" height="270" width="485"><br>
+        </font><font size="-1"><font size="-1"><br>
+            <br>
+            The first network call a newly-launched Full Node makes is a
+            call</font></font><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"> to the DNS_SEED's register()
+                function/method.&nbsp; The Full Node </font></font>initializes
+
+
+
+
+
+
+
+
+
+
+
+
+            and sends (via the register() function) a serialized
+            structure/object [Registration] that contains the following
+            information:<br>
+            <br>
+            struct/class Registration {<br>
+            nVersion:&nbsp; The version of your mining software,
+            defaults for this Lab to 1.<br>
+            nTime:&nbsp; The current time on the joining node<br>
+            addrMe:&nbsp; The IP address of the joining node (e.g.,
+            "172.17.0.3" on your docker subnet)<br>
+            }<br>
+            <br>
+            Upon receipt, the DNS_</font><font size="-1"><font size="-1">SEED</font>
+            records this information in a list, especially noting the IP
+            address of the registering Full Node in an internal
+            datastore (can be non-persistent, i.e., an in-memory list or
+            an actual database (e.g., MySQL, SQLExpress, etc., ... your
+            choice).<br>
+            <br>
+          </font>Remember that it is the job of the <b><i>Registrar</i></b>
+          to return a list of zero or one nodes (</font><font size="-1"><font
+            size="-1">{0...1} "Full Nodes") </font>that have previously
+          registered with it (the <i><b>Registrar</b></i> always
+          returns the latest registered node in its list or null/0 if it
+          has no nodes in its list).&nbsp; In our example, as of <b>T</b><b><sub>1</sub></b>,
+          this is the very first Full Node registering with the
+          DNS_SEED, so the <b><i>Re</i></b><b><i>gistrar</i></b>
+          running on the DNS_SEED will return zero or a null list (your
+          call on what that means) indicating that this registering node
+          is the <i>first</i> node to register.</font><br>
+        <font size="-1"><font size="-1"><br>
+          </font></font><font size="-1"><font size="-1"><font size="-1"><font
+                size="-1"><font size="-1">After a Full Node (let's call
+                  this Node A...you can consider it anything you wish)
+                  first communicates with the DNS_</font><font size="-1"><font
+                    size="-1">SEED</font> node and is </font></font>registered,
+
+
+
+
+
+
+
+
+
+
+
+
+
+              each Full Node launches its distributed blockchain mining
+              server which begins to patiently listen for network calls
+              to its handshake() function/method (explained below)</font></font>.&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+          <br>
+        </font>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 3 (Time T<sub>2</sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1">As time goes by, a new Full Node (let's call
+          this Node B) will run in a new docker container (again, always
+          linked to DNS_SEED).&nbsp; This new Full Node will do the same
+          thing as the previous Full Node:&nbsp; it will first register
+          (</font><font size="-1"><font size="-1"><font size="-1"><font
+                size="-1"><font color="#990000"><i>Step 1</i></font></font>
+              in the drawing</font></font>) with the DNS_SEED server (as
+          described above).<br>
+          <br>
+          <img src="T2.png" alt="" height="379" width="583"><br>
+          <br>
+        </font><font size="-1"><font size="-1">Once the newly-launched
+            Full Node has registered (</font></font><font size="-1"><font
+            size="-1"><font size="-1"><font color="#990000"><i>Step 1</i></font></font>
+            in the drawing) with the <b><i>Registrar</i></b> running in
+            the DNS_SEED (in our example this is Node "B"), if the node
+            gets a non-null response from the DNS_SEED (which in this
+            example it would, because the Registrar running on DNS_SEED
+            would have returned the IP address for Node A, its
+            last-registered node), the new Full Node ("B") will then
+            send a handshake() message (i.e., call the handshake()
+            function/method) on Node A's IP address it received back
+            from </font></font><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1">the <b><i>Registrar</i></b>
+                running in the DNS_SEED</font></font> (<font
+              color="#000066"><i>Step 2</i></font> in our drawing),
+            seeking to communicate with that IP address whose server
+            (distributed blockchain mining software) is listening on
+            port (say) 58333.&nbsp; The handshake() function/method
+            takes in a Handshake class/structure from the calling peer
+            that resembles the Registration structure/class described
+            above, <i>viz</i>.:<br>
+            <br>
+            <br>
+            struct/class Handshake {<br>
+            nVersion:&nbsp; The version of your mining software,
+            defaults for this lab to 1.<br>
+            nTime:&nbsp; The current time on the calling node<br>
+            addrMe:&nbsp; The IP address of the calling node (e.g.,
+            "172.17.0.5" on the docker subnet)<br>
+            bestHeight:&nbsp; The height of the blockchain tip as this
+            node knows it (can be the height of the genesis block)<br>
+            }<br>
+            <br>
+            Note the addition of the "bestHeight" field, which is the
+            height of the tip of Node B's blockchain (can be 0 if it
+            only has the genesis block).&nbsp; On receipt of a
+            handshake() call, the receiving Full Node ("A") will record
+            the IP address of the caller (Handshake.addrMe which will be
+            Node B's IP address) in a list of its <i>known peers</i>
+            (your call as to that form/structure).&nbsp; The list of <i>known
+
+
+
+
+
+
+
+
+
+
+
+
+              peers</i> is simply a list of IP addresses a Full Node
+            maintains of <i>other</i> Full Nodes that have "shook
+            hands" with it, i.e., called its handshake() method and
+            provided their IP address via Handshake.addrMe.<br>
+            <br>
+            In returning from the handshake() call, the receiving Full
+            Node (the node whose Handshake() function was called, in
+            this case, Node "A") will return to the calling node ("B") a
+            list of <i>all</i> the nodes that it knows about, i.e.,
+            it's list of <i>known peers</i>, (at this time, that list
+            will contain only the IP of node "B", because Node A does
+            not know of any <i>other</i> nodes other than the
+            handshaking node "B").&nbsp; We will leave it to you to
+            determine the structure of the returned list of <i>known
+              peers</i>.&nbsp; Node B will recognize its own IP returned
+            from node A's list of known peers, and will not act further
+            on it's own IP address.<br>
+            <br>
+          </font></font>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 4 (Time T<sub>3</sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1">Node A now has a single known peer:&nbsp; Node
+          B.&nbsp; As time goes by, </font><font size="-1">a new Full
+          Node (let's call this Node C) will run in a new docker
+          container </font><font size="-1"><font size="-1">(again,
+            always linked to DNS_SEED)</font>.&nbsp; This new Full Node
+          will do the same thing as the previous Full Nodes:&nbsp; it
+          will first register with the DNS_SEED server (as described
+          above, <font color="#990000"><i>Step 1</i></font> in our
+          drawing).<br>
+        </font><br>
+        <font size="-1"><font size="-1"><font size="-1">Once the new
+              Full Node has registered with the DNS_SEED, if a node gets
+              a non-null response from the DNS_SEED (which in this
+              example it would, because the DNS_SEED would have returned
+              the IP address for Node B (we can assume that the DNS_SEED
+              simply returns it's "latest" addition to the network), the
+              new Full Node ("C") will send a handshake() message (i.e.,
+              call the handshake() function/method) on the IP address it
+              received back (it only receives one IP node back from the
+              DNS_SEED), seeking to handshake() with that IP address
+              whose server (distributed blockchain mining software) is
+              listening on port (say) 58333, as described above</font></font><font
+            size="-1"><font size="-1"> </font></font></font><font
+          size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                  size="-1">(<font color="#000066"><i>Step 2</i></font>
+                  in our drawing)</font></font>, which in our example,
+              would be node "B".&nbsp; <br>
+              <br>
+            </font></font><br>
+          <img src="T3.png" alt="" height="512" width="523"><br>
+          <br>
+        </font><font size="-1"><font size="-1"><font size="-1"><font
+                size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1">Once the third
+                        newly-launched Full Node has registered with the
+                        DNS_SEED and has conducted a handshake with Node
+                        B (from which it learned of Node A because node
+                        "B" returned its list of known peers, which
+                        includes node "A"), the newly-launched Full Node
+                        ("C") will also handshake with any <i>other</i>
+                        peer nodes it has learned from the node it just
+                        shook hands with (in our case, Node "B"), and
+                        thus it will call the handshake()
+                        function/method on Node "A" providing Node A
+                        it's IP Address (that of Node "C").<br>
+                      </font></font></font></font></font></font></font></font><br>
+        <font size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                  size="-1"><font size="-1"><font size="-1"><font
+                        size="-1"><font size="-1"><font size="-1"><font
+                              size="-1">Note that a Full Node will only
+                              call <i>every</i> given node's
+                              handshake() function/method <i>once</i>...i.e.,
+
+
+
+
+
+
+
+
+
+
+
+
+                              it will <i>maintain knowled</i><i>ge</i>
+                              of which nodes it has already shaken hands
+                              with (your call on how to handle
+                              this...i.e., a second list of handshakes
+                              or a "handshake" flag on the list of <i>known
+
+
+
+
+
+
+
+
+
+
+
+
+                                peers</i>, etc.).&nbsp; If a Full Node
+                              discovers (via <i>known peers</i>) a Full
+                              Node with which it has not already
+                              shaken&nbsp; hands, it will call that
+                              node's handshake() function/method.&nbsp;
+                              In this way, all nodes will have
+                              eventually shaken hands with each other
+                              and it is <i>never</i> the case that a
+                              given node either (a) calls it's own
+                              handshake() function/method or (b) calls
+                              another Full Node's handshake()
+                              function/method <i>more than</i> <i>once</i>.<br>
+                            </font></font></font></font></font></font></font></font></font></font></font>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 5 (Time T<sub>4</sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1"><font size="-1"><font size="-1"><font size="-1">Once
+
+
+
+
+
+
+
+
+
+
+
+
+                the third newly-launched Full Node has registered with
+                the DNS_SEED and has conducted a handshake with Nodes B
+                and now Node A </font></font></font></font><font
+          size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                  size="-1"><font size="-1"><font size="-1"><font
+                        size="-1">(Node C learned of Node A from it's
+                        handshake with Node B)</font></font></font></font>,
+                each node will now know of a minimum of two other nodes
+                (<i>known peers</i>) on the network.&nbsp; Upon learning
+                of the existence of Node C, Node A will in turn call
+                Node C's handshake() method, seeking to discover Node
+                C's list of <i>known peers</i>, which it will add to
+                its own list of <i>known peers</i>.<br>
+                <br>
+                Note that in our example, we are not limiting the number
+                of handshakes with other nodes because we are
+                intentionally keeping it simple.&nbsp; In a real
+                blockchain implementation, any given node would not seek
+                to know of "all" nodes on the network, just a select
+                subset.&nbsp; We are not now concerned with minimizing <i>net</i><i>work
+
+
+
+
+
+
+
+
+
+
+
+
+                  traffic</i>.<br>
+                <br>
+                <br>
+              </font></font> <img src="T4.png" alt="" height="463"
+              width="563"><br>
+          </font></font>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">STEP 6 (Time T<sub>5..<i>n</i></sub>)</span></small><small>:<br>
+          </small></p>
+        <font size="-1"><font size="-1">At this point, each node's
+            mining activity can begin (your call on how this state is
+            recognized...).&nbsp; The distributed mining process will
+            entail the <i>simulated generation</i> of new Transactions
+            (as you have been doing in previous labs) and the attempted
+            mining of a new block (as you did in Lab 8).&nbsp; As each
+            new mining node "discovers" </font></font><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1">a new transaction
+              </font></font>(periodic <i>generation</i>...your mileage
+            may vary and you may feel free to tweak this, but start out
+            with each node <i>discovering</i> a new transaction about
+            every 3-5 seconds...try to make this random by alternatively
+            sleeping within the bounds of 2-5 seconds--see python
+            example below), it adds the newly-created transaction to its
+            own memory pool and <i>then </i><i>broadcasts</i> that
+            transaction to all the other nodes on the network it knows
+            about (by calling newTransactionBroadcast() on the other
+            Full Nodes).&nbsp; <br>
+            <br>
+            So for example, if Node C "discovers" (<i>generates</i>) a
+            new transaction, it will broadcast that transaction to the
+            other nodes using something like the following
+            structure/class:<br>
+            <br>
+            struct/class NewTransaction {<br>
+            &nbsp;&nbsp;&nbsp; serialized transaction data<br>
+            }<br>
+            <br>
+            Each Full Node is listening for NewTransactionBroadcast()
+            calls on your ephemeral PORT (or other port depending on
+            your network solution, ie., RMI, WCF, etc.), and when a node
+            receives a new transaction from the network, it checks first
+            if the new transaction is already in it's memory pool of
+            transactions, and if it's not, it will add the new
+            transaction to its working memory pool of transactions it is
+            adding to the block it is trying to mine.&nbsp; For this
+            lab, we will assume that all transactions broadcast are
+            valid transactions.&nbsp; The node then will propagate
+            (gossip) the new transaction by calling
+            NewTransactionBroadcast on all nodes in its list of <i>kn</i><i>own
+
+
+
+
+
+
+
+
+
+
+
+
+              nodes</i>.&nbsp; A given node will never broadcast a given
+            transaction more than once.<br>
+            <br>
+            The difficulty you will use in your mining for this lab will
+            be<b> </b><b>0x1e200000</b><b> </b>which will average a
+            successful new block generation with the correct nonce of
+            between 1 and 17 seconds (&#956; ~ 7 seconds with <i>one</i>
+            miner).&nbsp; </font></font><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1">0x1e200000</font></font> will
+            yield a hex target of
+            0x0000200000000000000000000000000000000000000000000000000000000000
+            (decimal:
+220855883097298041197912187592864814478435487109452369765200775161577472).<br>
+            <br>
+            Once a new block is mined by a Full Node, it will <i>immediately</i>
+            broadcast this new block (with all of its transaction IDs)
+            as a new structure or class:<br>
+            <br>
+            struct/class NewBlockMined {<br>
+            &nbsp;&nbsp;&nbsp; serialized block data of successful nonce
+            (which will include Block and Header)<br>
+            }<br>
+            <br>
+            as:&nbsp; NewTransactionBroadcast(myNewBlockMined)<br>
+            <br>
+            As other nodes receive the newly-mined block solution.</font></font><font
+          size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                  size="-1"><font size="-1">&nbsp; For this lab, we will
+                    assume that all new blocks&nbsp; broadcast are
+                    valid.&nbsp; The node then will propagate (gossip)
+                    the new block by calling NewBlockBroadcast(newBlock)
+                    on all nodes in its list of <i>kn</i><i>own nodes</i>.&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+                    A given node will never broadcast a given block more
+                    than once to each <i>known node</i>.</font></font></font></font>
+            Upon receipt of a new block broadcast, each mining node will
+            simply add the new block to its blockchain.&nbsp; Remember,
+            each new Block is added on (bound to) to a specific prior
+            block off of which the miner is working, which may be the
+            genesis block in the case of the first mined block.&nbsp; </font></font><font
+          size="-1"><font size="-1"><br>
+            <img src="T5.png" alt="" height="437" width="605"></font></font><br>
+        <p style="font-family: Times New Roman,Times,serif;"><small><font
+              size="-1"> Once a miner publishes a newly-mined block, <i>each</i>
+              miner (<i>including</i> the miner that produced the
+              correct result) will sleep for a random number of seconds
+              (as integers) between 0 and 3 seconds, i.e., in the range
+              {0..3}.&nbsp; As an example, the python command
+              print(random.randint(0,3)) will produce this result.&nbsp;
+              This will reduce the chance that miners will all produce
+              blocks at "about the same time", since we assume all Full
+              Nodes are running on the same physical processor(s) (as
+              all containers are likely running on the same physical
+              machine) and they will tend (through the round-robin
+              load-balancing of the OS scheduler) to produce results at
+              about the same time.&nbsp; Adding this randomness will
+              reduce this likelihood and produce more "clean winners",
+              which should reduce the chance of forks, which we would
+              like to avoid in this lab.<br>
+            </font></small></p>
+        <p style="font-family: Times New Roman,Times,serif;"><small><font
+              size="-1">You may feel free to add further nodes if you
+              wish, this is up to you if you're curious, but not
+              required.&nbsp; A Full Node is only to connect to a MAX of
+              two other nodes in your network.</font><br>
+          </small></p>
+        <p style="font-family: Times New Roman,Times,serif;"><small><span
+              style="font-weight: bold;">FINAL STEP</span></small><small>:<br>
+          </small></p>
+        <font size="-1">Run it and debug it.<br>
+          <br>
+          You will likely discover "timing-related" or "order-related"
+          issues as you begin to run and debug your distributed
+          solution.&nbsp; You will need to think about issues, and how
+          you will handle them, including:<br>
+          <br>
+          What if I receive a transaction I already know about?&nbsp;
+          (ignore it?)<br>
+          What if I'm mining a block and I receive a new
+          transaction?&nbsp; (add it and reset your nonce to 0?)<br>
+          What data structure will </font><font size="-1"><font
+            size="-1">I </font>use to hold my "working set" of unspent
+          transactions?&nbsp; (lists and maps are always a good choice)<br>
+          How will I serialize my transactions for networked
+          communication?&nbsp; (language-dependent)<br>
+          How will I serialize my newly-mined blocks</font><font
+          size="-1"><font size="-1"> for networked communication</font>?&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+          (network-framework dependent, ie, Java RMI, Windows C# WCF,
+          python sockets, etc.)<br>
+          How do you handle multiple methods/functions listening on a
+          single port (e.g., 58333)?&nbsp; Or do you establish each
+          listener on a separate port (i.e., use multiple ports)?&nbsp;
+          This may depend on the method of communication you choose
+          (RMI, gRPC, WCF, sockets, etc.).&nbsp; You are completely free
+          to make this decision as you see fit...whatever is easier.<br>
+          How will you handle forks which might occur?&nbsp; You don't
+          have to worry about handling forks unless you are encountering
+          them.<br>
+          How do you govern the "gossiping" between the nodes...that is
+          to say, how do you make sure that transactions and blocks are
+          not re-broadcast over and over again?<br>
+          <br>
+          <!--
+To prepare for submission, create a tarball for submission of your DNS_SEED container and one of your Full Nodes for Problem 3:<br>
+  <br>
+
+Commit a new image of both using a command similar to (use of course the actual names you've used for this problem below):<br>
+  <br>
+docker commit DNS_SEED dns_seed:lab7</font><br>
+<font size="-1"><font size="-1">docker commit FULL_NODE full_node:lab7<br>
+  </font><br>
+ 
+<br />
+
+Then, save the images to a tarball:<br>
+  <br>
+$ docker save -o DNSSeed.tar dns_seed:lab7<br>
+$ docker save -o FullNode.tar full_node:lab7<br>
+  <br>
+Then, zip them up:<br>
+  <br>
+$ bzip2 RMIServer.tar<br>
+[be patient...may take a few secs]<br>
+$ bzip2 RMIClient.tar<br>
+[be patient...may take a few secs]<br>
+  <br>
+Submit your two zipped images to your repository as per the instructions below.<br>
+  <br>
+-->To prepare for submission, create a tarball of your DNS_SEED
+          container and <i>one</i> of your Full Nodes for Problem 3:<br>
+          <br>
+          Commit a new image of both using a command similar to (use of
+          course the actual names you've used for this problem below):<br>
+          <pre>docker commit DNS_SEED dns_seed:lab7
+docker commit FULL_NODE full_node:lab7
+</pre>
+          Then, save the images to a tarball:<br>
+          <pre>$ docker save -o DNSSeed.tar dns_seed:lab7
+$ docker save -o FullNode.tar full_node:lab7
+</pre>
+          Then, zip them up:<br>
+          <pre>$ bzip2 DNSSeed.tar
+[be patient...may take a few secs]
+$ bzip2 FullNode.tar
+[be patient...may take a few secs]
+</pre>
+          Now scp your two bzip'd files to your [userid] directory
+          under:<br>
+          <br>
+          y /stage/MPCS56600/<br>
+          <br>
+          Submit source code that you created for Problem 3 and a README
+          as usual into your lab7 repo directory as described below. <br>
+        </font> <small><span style="font-family: Times New
+            Roman,Times,serif;"></span></small><font size="-1"><span
+            style="font-family: Courier New,Courier,monospace;"></span></font>
+        <p style="font-family: Times New Roman,Times,serif;"> </p>
+        <small><span style="font-family: Times New Roman,Times,serif;"><font
+              color="#cc33cc"><span style="font-weight: bold;"></span></font></span></small><big><font
+            size="-1"><big><span style="font-weight: bold;"></span></big></font></big><big><font
+            size="-1"><big><span style="font-weight: bold;">References</span>:</big></font></big>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1">You may find the following references helpful (in
+            addition to the links from previous labs):</font></p>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"><span style="font-weight: bold;">General gRPC
+              Tutorial Links</span><br style="font-weight: bold;">
+          </font></p>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"><a
+href="https://keraton.gitbooks.io/docker-cheat-sheet/content/dockercommand_essentials_md.html"><font
+                size="-1">java [</font></a><font size="-1"><a
+                href="https://grpc.io/docs/tutorials/basic/java.html">https://grpc.io/docs/tutorials/basic/java.html</a>]<br>
+              C++ [<a
+href="https://grpc.io/docs/tutorials/basic/c.html#generating-client-and-server-code">https://grpc.io/docs/tutorials/basic/c.html#generating-client-and-server-code</a>]<br>
+              go [<a
+href="https://grpc.io/docs/quickstart/go.html#install-protocol-buffers-v3">https://grpc.io/docs/quickstart/go.html#install-protocol-buffers-v3</a>]<br>
+              python [<a
+                href="https://grpc.io/docs/tutorials/basic/python.html">https://grpc.io/docs/tutorials/basic/python.html</a>]<br>
+            </font> </font></p>
+        <font size="-1">gRPC Guides:&nbsp; <a
+            href="https://grpc.io/docs/guides/">https://grpc.io/docs/guides/</a></font><font
+          size="-1"><br>
+          gRPC Tutorials:&nbsp; <a
+            href="https://grpc.io/docs/tutorials/">https://grpc.io/docs/tutorials/</a></font><font
+          size="-1"><br>
+          C++:&nbsp; <a href="https://grpc.io/docs/quickstart/cpp.html">https://grpc.io/docs/quickstart/cpp.html</a></font><font
+          size="-1"><br>
+          Java:&nbsp; <a
+            href="https://grpc.io/docs/quickstart/java.html">https://grpc.io/docs/quickstart/java.html</a></font><font
+          size="-1"><br>
+          Go:&nbsp; <a href="https://grpc.io/docs/quickstart/go.html">https://grpc.io/docs/quickstart/go.html</a><br>
+        </font><font size="-1">Python:&nbsp; <a
+            href="https://grpc.io/docs/quickstart/python.html">https://grpc.io/docs/quickstart/python.html<br>
+            <br>
+          </a></font><font size="-1"><b>Java RMI:<br>
+            <br>
+          </b><a
+href="https://docs.oracle.com/javase/8/docs/technotes/guides/rmi/faq.html">Java
+
+
+
+
+
+
+
+
+
+
+
+
+            RMI and Object Serialization FAQ</a><br>
+          Tutorial's Point RMI <a
+            href="https://www.tutorialspoint.com/java_rmi/index.htm">Tutorial</a><br>
+          Oracle's RMI <a
+href="https://docs.oracle.com/javase/8/docs/technotes/guides/rmi/hello/hello-world.html">Getting
+
+
+
+
+
+
+
+
+
+
+
+
+            Started Guide<br>
+          </a></font><br>
+        <font size="-1"><span style="font-weight: bold;"><font size="-1"><b><font
+                  size="-1"><b>Windows WCF:<br>
+                    <br>
+                  </b></font></b></font></span></font><font size="-1">WCF
+
+
+
+
+
+
+
+
+
+
+
+
+          <a href="https://www.tutorialspoint.com/wcf/index.htm">Tutorial</a><br>
+          Microsoft <a
+href="https://docs.microsoft.com/en-us/dotnet/framework/wcf/getting-started-tutorial">Tutorial</a><br>
+          Code Project's <a
+href="https://www.codeproject.com/Articles/406096/A-beginners-tutorial-for-understanding-Windows">Beginner's
+
+
+
+
+
+
+
+
+
+
+
+
+            Guide to WCF</a><br>
+        </font><br>
+        <font size="-1"><font size="-1"><span style="font-weight: bold;"><font
+                size="-1"><b><font size="-1"><b>Python-related RPC
+                      mechanisms:<br>
+                      <br>
+                    </b></font></b></font></span></font><font size="-1">Python
+
+
+
+
+
+
+
+
+
+
+
+
+            <b>Pickle</b>:<br>
+            Python Docs <a
+              href="https://docs.python.org/3/library/pickle.html">Pickle</a><br>
+            Python <a href="https://wiki.python.org/moin/UsingPickle">UsingPickle</a><br>
+            Python Pickle <a
+href="https://www.datacamp.com/community/tutorials/pickle-python-tutorial">DataCamp</a><br>
+            <br>
+            Python <b>JSON-RPC</b>:<br>
+            Python <a href="https://pypi.org/project/json-rpc/">PyPi
+              JSON-RPC</a><br>
+            Python JSON-RPC <a
+              href="https://github.com/joshmarshall/jsonrpclib">Github
+              example</a> (not tested...)<br>
+            Python JSON-RPC on <a
+              href="https://www.jsonrpc.org/archive_json-rpc.org/python-json-rpc.html">jsonrpc.org</a><b><br>
+            </b></font><b> </b></font><font size="-1"><font size="-1">Another
+
+
+
+
+
+
+
+
+
+
+
+
+            <a
+href="http://code.activestate.com/recipes/552751-json-rpc-server-and-client/">example</a><br>
+            <br>
+            <b>Other Examples of RPC mech</b><b>anisms</b>:<br>
+            <br>
+            <b>Go</b>:<br>
+            Go <a
+              href="https://ops.tips/gists/example-go-rpc-client-and-server/">example</a><br>
+            Medium's <a
+              href="https://medium.com/@matzhouse/go-and-rpc-cd32315a5ab1">article</a><br>
+            <br>
+            <b>Haskell</b>:<br>
+            <a href="https://gist.github.com/coopernurse/9732158">The
+              World's Dumbest RPC Example in Haskell</a> (untested)<br>
+            Hackage example of <a
+              href="http://hackage.haskell.org/package/json-rpc">JSON-RPC
+
+
+
+
+
+
+
+
+
+
+
+
+              in Haskell</a><br>
+            <br>
+            <br>
+          </font></font> <font size="-1"><span style="font-weight:
+            bold;"><font size="-1"><b>General Docker Tutorial Links</b><a
+                href="https://grpc.io/docs/quickstart/python.html"><br>
+              </a></font> </span></font>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"><a
+href="https://keraton.gitbooks.io/docker-cheat-sheet/content/dockercommand_essentials_md.html">Docker
+
+
+
+
+
+
+
+
+
+
+
+
+              Cheat Sheet</a><br>
+            <span style="font-weight: bold;"></span> <a
+              href="https://www.youtube.com/watch?v=YFl2mCHdv24">Learn
+              Docker in 12 Minutes Youtube</a> </font><br>
+          <font size="-1"><a
+              href="https://www.youtube.com/watch?v=pGYAg7TMmp0">Demystifying
+
+
+
+
+
+
+
+
+
+
+
+
+              Docker Youtube</a> </font><font size="-1"><br>
+            <a href="http://www.tutorialspoint.com/docker/">TutorialsPoint:&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+              Docker Tutorial for Absolute Beginners </a></font><font
+            size="-1"><br>
+            <a
+href="https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/">Docker
+
+
+
+
+
+
+
+
+
+
+
+
+              Overview</a><br>
+            <a
+href="https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/">Ubuntu
+
+
+
+
+
+
+
+
+
+
+
+
+              package commands</a><br>
+          </font></p>
+        <font size="-1"><span style="font-weight: bold;"></span></font>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"> </font></p>
+        <p style="font-family: Times New Roman,Times,serif;"><font
+            size="-1"><font size="-1"> </font><a
+href="https://www.tecmint.com/useful-basic-commands-of-apt-get-and-apt-cache-for-package-management/"><font
+                size="-1"> </font></a> </font></p>
+        <font size="-1"><span style="font-weight: bold;"></span></font></font></font><b>Submission:</b><font
+      size="-1"><br>
+      <br>
+      For Labs:<br>
+      <br>
+      Each student should submit their LabN files and any supporting
+      materials to the repo. Please include a README text file that
+      contains any instructions or additional details for the TAs to
+      assist with grading.<br>
+      <br>
+      Setup:<br>
+      <br>
+      When you open the invitation URL in a browser tab, you will have
+      to complete the following steps:<br>
+      <br>
+      Github may ask you to grant permission for GitHub Classroom to
+      have access to your GitHub account. If you are asked this
+      question, you should say yes and grant access to Github Classroom.<br>
+      <br>
+      You must click “Accept this assignment” or your repository will
+      not actually be created. Do not skip this step!<br>
+      <br>
+      If you run into any issues, please ask for help on Ed.<br>
+      <br>
+    </font>
+  </body>
+</html>
