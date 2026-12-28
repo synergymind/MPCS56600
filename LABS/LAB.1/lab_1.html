@@ -1,0 +1,1427 @@
+<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.0 transitional//en">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;
+      charset=windows-1252">
+    <meta name="Author" content="JMS">
+    <meta name="GENERATOR" content="Mozilla/4.79 [en] (X11; U; Linux
+      2.4.18-4custom i686) [Netscape]">
+    <title>MPCS_56600-Lab_1</title>
+  </head>
+  <body style="color: rgb(0, 0, 0); background-color: rgb(255, 255,
+    255);" vlink="#ff0000" link="#0000ff" alink="#000088">
+    <font style="font-family: Times New Roman,Times,serif;" size="+2">Lab
+
+
+
+
+
+
+
+
+
+
+
+      1 Details for MPCS 56600</font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Each
+lab
+
+
+
+
+
+
+
+
+
+
+
+        will consist of a small problem and details of how to proceed.
+        Each lab is intended to give every student hands-on experience
+        with the core concepts and technologies covered during the
+        course.&nbsp; A student may concentrate, as a team member, on
+        one technology over another for the final project, but labs are
+        designed to give each and every student exposure to all the
+        technologies that come into play.&nbsp; You need to submit labs
+        to the TAs for grading--see submission instructions below.&nbsp;
+        Generally, unless otherwise specified, you will have one week to
+        complete each assigned lab.</font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">See
+the
+
+
+
+
+
+
+
+
+
+
+
+        syllabus for information on grading.&nbsp; Turning in lab
+        assignments on time is required, without exception, and <span
+          style="font-style: italic;">all late deliveries will be
+          penalized</span>, <span style="font-style: italic;">regardless
+
+
+
+
+
+
+
+
+
+
+          of cause</span>.&nbsp; Submit your assignments to the
+        subversion repository according to the directions on the
+        syllabus page.</font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+        write these solutions in <i>any</i> programming language of
+        your choice.&nbsp; Our suggestion is now is not the time to
+        learn a new programming language along with the concepts
+        themselves.&nbsp; So our suggestion is to use whatever
+        programming language you&nbsp; know best.<br>
+      </font> </p>
+    <p style="font-family: Times New Roman,Times,serif;"><b><u>Lab 1</u></b>
+      &nbsp; <font color="#ff0000">Due: 3:00 pm, Thursday, January 14,
+        2027<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><u>System Setup
+        and Software Installation:</u>&nbsp; <font size="-1"><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><big><span
+            style="font-weight: bold;">BACKGROUND</span>:</big><br>
+      </font></p>
+    <small><span style="font-family: Times New Roman,Times,serif;">Like
+        all programming problems, learning a new technology is not an
+        exercise in reading but rather an exercise in thinking and
+        typing.&nbsp; This lab is designed to help you install the
+        bitcoin core software we will be using throughout the
+        course.&nbsp; You will generally find the References section
+        below helpful in addition to the required and recommended
+        reading.&nbsp; <br>
+        <br>
+      </span></small><big><b><font size="-1"><big>WHAT YOU NEED TO DO:</big></font></b></big><br>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 1</span>:&nbsp; Installing
+        Bitcoin Core<br>
+      </small></p>
+    <font size="-1">Bitcoin Core requires a one-time initial download of
+      about 180GB of data plus a further 5-10GB per month to install the
+      full Mainnet Bitcoin blockchain. By default, you will need to
+      store all of that data (if running the mainnet), but if you <a
+        href="https://bitcoin.org/en/full-node#reduce-storage">enable
+        pruning</a>, you can store as little as 6GB total without
+      sacrificing any security. For more information about setting up
+      Bitcoin Core, please read <a
+        href="https://bitcoin.org/en/full-node">the full node guide</a>.<br>
+      <br>
+      For our purposes, we will be running on Testnet.&nbsp; The <a
+        href="https://en.bitcoin.it/wiki/Testnet">Bitcoin Wiki</a>
+      contains some information about Testnet, including wallets and
+      faucets (free monopoly money!).<br>
+      <br>
+      The instructions that follow are for setting up bitcoin core on a
+      Mac computer.&nbsp; Those running a linux distribution will follow
+      similar instructions.&nbsp; Those installing on a Windows computer
+      will need to refer to the Windows installation instructions <a
+        href="https://bitcoin.org/en/full-node#windows-10">here</a>.&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+      Note:&nbsp; You can also find detailed instructions on installing
+      on Windows (from a former student) <a
+        href="MPCS.56600.Lab.1.WINDOWS.INSTRUCTIONS.pdf">here</a>.<br>
+      <br>
+      Go to <a href="https://bitcoincore.org/en/download/">https://bitcoincore.org/en/download/</a>
+      and download the version 0.16 of the software.&nbsp; Install it
+      but do not start it.&nbsp; We cannot give step-by-step
+      installation instructions for multiple environments, so these
+      pages will be helpful if you have questions about installing the
+      software on different hardware and operating system platforms.Note
+      in all cases we will be installing the current version of bitcoin
+      core, which is 0.16.<br>
+      <br>
+      <b>MAC Instructions</b>:<br>
+      <br>
+    </font><font size="-1">Go to <a
+        href="https://bitcoincore.org/en/download/">https://bitcoincore.org/en/download/</a>
+      and download the latest version of software for the mac.&nbsp; If
+      you download the latest version for the mac, you will be running
+      Testnet4.&nbsp; Note that you may download version 0.16 of the
+      software for the mac (note only 0.16 has been fully tested for the
+      course).&nbsp;&nbsp; If you download version 0.16 for the mac, you
+      will be running Testnet3, which has been discontinued.&nbsp; Our
+      lectures moving forward will presuppose Testnet4.<br>
+      <br>
+      Make sure you download the tar.gz file, as in here:<br>
+      <br>
+      <img src="download.png" alt="download" height="607" width="568"><br>
+      <br>
+      After downloading, you will have a new tar file called </font><font
+      size="-1"><font size="-1">bitcoin-0.16.0-osx64.tar.&nbsp; Untar
+        this file (and you may need to gunzip it as well if it doesn't
+        do that automatically, you can simply do this under the
+        ~/Downloads directory if you wish):<br>
+        <br>
+        Either:<br>
+      </font></font><br>
+    <font size="-1"><font size="-1"><font size="-1"><font size="-1">$
+            tar xzvf bitcoin-0.16.0-osx64.tar.gz<br>
+            <br>
+            or:<br>
+            <br>
+          </font></font> $ tar xvf bitcoin-0.16.0-osx64.tar<br>
+        <br>
+        Take a look at what's there:<br>
+        <br>
+        $ ls bitcoin-0.16.0<br>
+        <br>
+        Next, cd to your /usr/local directory:<br>
+        <br>
+        $ cd /usr/local<br>
+        <br>
+        Next, create a Bitcoin directory there (don't change into that
+        directory just yet):<br>
+        <br>
+      </font></font><font size="-1"><font size="-1"><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                    size="-1">$ </font></font></font></font></font></font>sudo
+
+
+
+
+
+
+
+
+
+
+
+        mkdir Bitcoin<br>
+        <br>
+        Then, set your rights on that directory so you don't have to
+        keep running sudo:<br>
+        <br>
+      </font></font><font size="-1"><font size="-1"><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                    size="-1">$ </font></font></font></font></font></font>sudo
+
+
+
+
+
+
+
+
+
+
+
+        chmod u+rwX Bitcoin<br>
+        <br>
+        Next, cd to your new Bitcoin directory:<br>
+        <br>
+      </font></font><font size="-1"><font size="-1"><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                    size="-1">$ </font></font></font></font></font></font>cd
+
+
+
+
+
+
+
+
+
+
+
+        Bitcoin/<br>
+        <br>
+        Now, copy all the files and directories from your download
+        directory into your /usr/local/Bitcoin directory:<br>
+        <br>
+      </font></font><font size="-1"><font size="-1"><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                    size="-1">$ </font></font></font></font></font></font>sudo
+
+
+
+
+
+
+
+
+
+
+
+        cp -r ~/Downloads/bitcoin-0.16.0/* .<br>
+        <br>
+        Now do an ls -la on your directory.&nbsp; You should see a bin,
+        include, lib, and share directory there.<br>
+        <br>
+        Next, add the /usr/local/Bitcoin/bin directory to your PATH (do
+        this in your .bash_profile or .bashrc file, whichever you're
+        running).&nbsp; Start a new shell or refresh your environment in
+        your current shell (as in:&nbsp; . ./.bashrc).&nbsp; Make sure
+        what when you type:<br>
+        <br>
+      </font></font><font size="-1"><font size="-1"><font size="-1"><font
+            size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                    size="-1">$ </font></font></font></font></font></font>which
+
+
+
+
+
+
+
+
+
+
+
+        bitcoin-qt<br>
+        <br>
+        You see:<br>
+        <br>
+        /usr/local/Bitcoin/bin/bitcoin-qt<br>
+        <br>
+        Now, run it:<br>
+        <br>
+        $ bitcoin-qt<br>
+        <br>
+        You will see a warning dialog saying that it will install under
+        (again this is the Mac) ~/Library/Application Support/Bitcoin,
+        and it will also warn you that you're going to need some 280
+        GIGABYTES of free space, of which you will perhaps have less
+        than that, possibly much less.&nbsp; NO WORRIES.&nbsp; We're not
+        going to actually download the <i>entire</i> Bitcoin
+        Mainnet.&nbsp; We're just going to let it <i>think</i> it's
+        doing that...let it get itself started.<br>
+        <br>
+        Once you click on Continue, you'll see that it starts "Syncing
+        Headers" in the lower left status bar.&nbsp; The picture below
+        shows headers at 81.4% complete.&nbsp; Let it get to 100%.&nbsp;
+        <br>
+        <br>
+        <img src="pic1.png" alt="pic1" height="469" width="574"><br>
+      </font><br>
+      Once you've got all the headers, it will begin to actually
+      download the bitcoin blockchain.&nbsp; Again, don't panic if you
+      only have 20 gig free.&nbsp; We're not going to let it get close
+      to that.&nbsp; <br>
+      <br>
+      You'll see that it starts downloading blocks in the blockchain,
+      and that will look like this:<br>
+      <br>
+      <img src="pic2.png" alt="pic2" height="471" width="575"><br>
+      <br>
+      In this image, you can see that it's begun "Synchronizing with
+      network..." (see status bar lower left).&nbsp; This is a GOOD
+      SIGN.&nbsp; You're downloading the Bitcoin blockchain.&nbsp; But
+      to you really want to spend "3 weeks" downloading the whole
+      enchilada?&nbsp; This screen shows there's over half a million
+      blocks still to download.&nbsp; Once you see that the blocks are
+      successfully downloading, you can click on File/Close to exit out
+      of bitcoin-qt.&nbsp; This will be that last time we run this in
+      our labs.&nbsp; <br>
+      <br>
+      WHERE ARE WE?&nbsp; We have successfully installed the bitcoin
+      core software, and we have initialized our environment and
+      software.&nbsp; Now, let's look in that Bitcoin directory:<br>
+    </font><br>
+    <font size="-1"><font size="-1"><font size="-1">$ ls -1
+          ~/Library/Application\ Support/Bitcoin<br>
+          <br>
+          Note the escaping of the space before the word Support.&nbsp;
+          You should see (something like) the following files and
+          directories:<br>
+          <br>
+          banlist.dat<br>
+          blocks<br>
+          chainstate<br>
+          debug.log<br>
+          fee_estimates.dat<br>
+          mempool.dat<br>
+          peers.dat<br>
+          wallets<br>
+          <br>
+          Notice there's a directory there called "wallets".&nbsp;
+          Congratulations!&nbsp; You've got a wallet to play around
+          with.<br>
+        </font></font></font><br>
+    <font size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1">NOW, we need to set up a config file for
+                      mainnet.&nbsp; Download <a
+                        href="bitcoin.MAINNET.conf">this file</a>
+                      (bitcoin.MAINNET.conf) into your </font></font></font><font
+                  size="-1"><font size="-1"><font size="-1"><font
+                        size="-1"><font size="-1"><font size="-1">~/Library/Application\
+
+
+
+
+
+
+
+
+
+
+
+
+                            Support/Bitcoin directory.&nbsp; Make sure
+                            it's there.&nbsp; Now, edit the file and
+                            modify the following two lines:<br>
+                            <br>
+                            rpcuser=markrpc<br>
+                            <br>
+                            to a username you like, like "paulrpc" or
+                            "billybob".<br>
+                            <br>
+                            Next, create a hard-to-guess password that
+                            you've never used before and replace the
+                            following rpcpassword text from
+                            "CHANGE_THIS_TO_SOMETHING" to a password of
+                            your choice:<br>
+                          </font></font></font></font></font></font><br>
+                <font size="-1"><font size="-1"><font size="-1"><font
+                        size="-1"><font size="-1"><font size="-1"><font
+                              size="-1"><font size="-1"><font size="-1"><font
+                                    size="-1"><font size="-1"><font
+                                        size="-1">rpcpassword=CHANGE_THIS_TO_SOMETHING<br>
+                                        <br>
+                                        &nbsp;</font></font></font></font></font></font>You
+
+
+
+
+
+
+
+
+
+
+
+                            can use a password manager to generate a
+                            good one or you can just type random letters
+                            and numbers there.&nbsp; This is used only
+                            on your machine and you don't have to
+                            remember it.&nbsp; So just make it look
+                            somewhat random, like (don't use this
+                            but...):<br>
+                            &nbsp;</font></font></font></font></font></font><br>
+                <font size="-1"><font size="-1"><font size="-1"><font
+                        size="-1"><font size="-1"><font size="-1"><font
+                              size="-1"><font size="-1"><font size="-1"><font
+                                    size="-1"><font size="-1"><font
+                                        size="-1"><font size="-1"><font
+                                            size="-1"><font size="-1"><font
+                                                size="-1"><font
+                                                  size="-1"><font
+                                                    size="-1">rpcpassword=sdjfa3u98hfleiurhf88<br>
+                                                  </font></font></font></font></font></font></font></font></font></font></font></font><br>
+                            I literally just typed a bunch of "random"
+                            letters and numbers.<br>
+                            <br>
+                            Once updated, save the file and exit.<br>
+                          </font></font></font></font></font></font> <br>
+              </font></font></font> <br>
+          NOW, we need to change over from Mainnet to Testnet, so we can
+          play around with Monopoly Bitcoins and not real ones!&nbsp;
+          Download <a href="bitcoin.conf">this file</a> </font></font></font><font
+      size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1">(bitcoin.conf) </font></font></font></font></font></font></font></font></font>into
+
+
+
+
+
+
+
+
+
+
+
+          your </font></font></font><font size="-1"><font size="-1"><font
+          size="-1"><font size="-1"><font size="-1"><font size="-1">~/Library/Application\
+
+
+
+
+
+
+
+
+
+
+
+
+                Support/Bitcoin directory.&nbsp; Make sure it's
+                there.&nbsp; Now, edit the file and modify the following
+                two lines:<br>
+                <br>
+                rpcuser=markrpc<br>
+                <br>
+                to a username you like, like "paulrpc" or "billybob".<br>
+                <br>
+                Next, create a hard-to-guess password that you've never
+                used before and replace the following rpcpassword text
+                from "CHANGE_THIS_TO_SOMETHING" to a password of your
+                choice:<br>
+              </font></font></font></font></font></font><br>
+    <font size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1">rpcpassword=CHANGE_THIS_TO_SOMETHING<br>
+                            <br>
+                            &nbsp;</font></font></font></font></font></font>You
+
+
+
+
+
+
+
+
+
+
+
+                can use a password manager to generate a good one or you
+                can just type random letters and numbers there.&nbsp;
+                This is used only on your machine and you don't have to
+                remember it.&nbsp; So just make it look somewhat random,
+                like (don't use this but...):<br>
+                &nbsp;</font></font></font></font></font></font><br>
+    <font size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1"><font size="-1"><font size="-1"><font
+                                  size="-1"><font size="-1"><font
+                                      size="-1"><font size="-1">rpcpassword=sdjfa3u98hfleiurhf88<br>
+                                      </font></font></font></font></font></font></font></font></font></font></font></font><br>
+                I literally just typed a bunch of "random" letters and
+                numbers.&nbsp; Note it can simply be the same password
+                you typed into your mainnet conf file above.<br>
+                <br>
+                Once updated, save the file and exit.<br>
+                <br>
+                Now, you're going to manually kick off bitcoind
+                (previously bitcoin-qt did it for you).&nbsp; To do
+                this, in your terminal, type:<br>
+                <br>
+                $ bitcoind -testnet --printtoconsole<br>
+                <br>
+                You'll see a TON of output, starting with something like
+                this (I've elided some of the text):<br>
+                <br>
+                2018-06-10 17:22:20 Bitcoin Core version v0.16.0
+                (release build)<br>
+                2018-06-10 17:22:20 InitParameterInteraction: parameter
+                interaction: -whitelistforcerelay=1 -&gt; setting
+                -whitelistrelay=1<br>
+                2018-06-10 17:22:20 Assuming ancestors of block
+                0000000000000000005214481d2d96f898e3d5416e43359c145944a909d242e0
+                have valid signatures.<br>
+                2018-06-10 17:22:20 Setting
+nMinimumChainWork=000000000000000000000000000000000000000000f91c579d57cad4bc5278cc<br>
+                2018-06-10 17:22:20 Using the 'sse4' SHA256
+                implementation<br>
+                2018-06-10 17:22:20 Using RdRand as an additional
+                entropy source<br>
+                2018-06-10 17:22:20 Default data directory
+                /Users/mark/Library/Application Support/Bitcoin<br>
+                2018-06-10 17:22:20 Using data directory
+                /Users/mark/Library/Application Support/Bitcoin<br>
+                2018-06-10 17:22:20 Using config file
+                /Users/mark/Library/Application
+                Support/Bitcoin/bitcoin.conf<br>
+                2018-06-10 17:22:20 Using at most 125 automatic
+                connections (2560 file descriptors available)<br>
+                2018-06-10 17:22:20 Using 16 MiB out of 32/2 requested
+                for signature cache, able to store 524288 elements<br>
+                2018-06-10 17:22:20 Using 16 MiB out of 32/2 requested
+                for script execution cache, able to store 524288
+                elements<br>
+                2018-06-10 17:22:20 Using 4 threads for script
+                verification<br>
+                2018-06-10 17:22:20 scheduler thread start<br>
+                2018-06-10 17:22:20 Using wallet directory
+                /Users/mark/Library/Application Support/Bitcoin/wallets<br>
+                2018-06-10 17:22:20 init message: Verifying wallet(s)...<br>
+                2018-06-10 17:22:20 Using BerkeleyDB version Berkeley DB
+                4.8.30: (April&nbsp; 9, 2010)<br>
+                2018-06-10 17:22:20 Using wallet wallet.dat<br>
+                2018-06-10 17:22:20 CDBEnv::Open:
+                LogDir=/Users/mark/Library/Application
+                Support/Bitcoin/wallets/database
+                ErrorFile=/Users/mark/Library/Application
+                Support/Bitcoin/wallets/db.log<br>
+                2018-06-10 17:22:20 Cache configuration:<br>
+                2018-06-10 17:22:20 * Using 2.0MiB for block index
+                database<br>
+                2018-06-10 17:22:20 * Using 8.0MiB for chain state
+                database<br>
+                2018-06-10 17:22:20 * Using 440.0MiB for in-memory UTXO
+                set (plus up to 286.1MiB of unused mempool space)<br>
+                2018-06-10 17:22:20 init message: Loading block index...<br>
+                2018-06-10 17:22:20 Opening LevelDB in
+                /Users/mark/Library/Application
+                Support/Bitcoin/blocks/index<br>
+                2018-06-10 17:22:21 Opened LevelDB successfully<br>
+                2018-06-10 17:22:21 Using obfuscation key for
+                /Users/mark/Library/Application
+                Support/Bitcoin/blocks/index: 0000000000000000<br>
+                2018-06-10 17:22:21 LoadBlockIndexDB: last block file =
+                0<br>
+                2018-06-10 17:22:21 LoadBlockIndexDB: last block file
+                info: CBlockFileInfo(blocks=0, size=0, heights=0...0,
+                time=1970-01-01...1970-01-01)<br>
+                2018-06-10 17:22:21 Checking all blk files are
+                present...<br>
+                2018-06-10 17:22:21 LoadBlockIndexDB: transaction index
+                disabled<br>
+                2018-06-10 17:22:21 Initializing databases...<br>
+                2018-06-10 17:22:21 Pre-allocating up to position
+                0x1000000 in blk00000.dat<br>
+                2018-06-10 17:22:21 Opening LevelDB in
+                /Users/mark/Library/Application
+                Support/Bitcoin/chainstate<br>
+                2018-06-10 17:22:21 Opened LevelDB successfully<br>
+                2018-06-10 17:22:21 Wrote new obfuscate key for
+                /Users/mark/Library/Application
+                Support/Bitcoin/chainstate: 5b53589e86e2cec3<br>
+                2018-06-10 17:22:21 Using obfuscation key for
+                /Users/mark/Library/Application
+                Support/Bitcoin/chainstate: 5b53589e86e2cec3<br>
+                2018-06-10 17:22:21 init message: Rewinding blocks...<br>
+                2018-06-10 17:22:21&nbsp; block
+                index&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+                470ms<br>
+                2018-06-10 17:22:21 init message: Loading wallet...<br>
+                2018-06-10 17:22:21 nFileVersion = 160000<br>
+                2018-06-10 17:22:21 Keys: 0 plaintext, 0 encrypted, 0 w/
+                metadata, 0 total<br>
+                2018-06-10 17:22:21 Performing wallet upgrade to 60000<br>
+                2018-06-10 17:22:22 keypool added 2000 keys (1000
+                internal), size=2000 (1000 internal)<br>
+                2018-06-10 17:22:22&nbsp;
+                wallet&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+                1445ms<br>
+                2018-06-10 17:22:22 setKeyPool.size() = 2000<br>
+                2018-06-10 17:22:22 mapWallet.size() = 0<br>
+                2018-06-10 17:22:22 mapAddressBook.size() = 0<br>
+                2018-06-10 17:22:22 UpdateTip: new
+                best=000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+                height=0 version=0x00000001 log2_work=32.000022 tx=1
+                date='2009-01-03 18:15:05' progress=0.000000
+                cache=0.0MiB(0txo)<br>
+                2018-06-10 17:22:22 Failed to open mempool file from
+                disk. Continuing anyway.<br>
+                2018-06-10 17:22:22 mapBlockIndex.size() = 1<br>
+                2018-06-10 17:22:22 nBestHeight = 0<br>
+                2018-06-10 17:22:22 torcontrol thread start<br>
+                2018-06-10 17:22:22
+                AddLocal([2601:248:200:4516:815:bf31:6b66:e526]:8333,1)<br>
+                2018-06-10 17:22:22 Discover: IPv6 en0:
+                2601:248:200:4516:815:bf31:6b66:e526<br>
+                2018-06-10 17:22:22
+                AddLocal([2601:248:200:4516:7d26:76b:d7a3:d013]:8333,1)<br>
+                2018-06-10 17:22:22 Discover: IPv6 en0:
+                2601:248:200:4516:7d26:76b:d7a3:d013<br>
+                2018-06-10 17:22:22
+                AddLocal([2601:248:200:4516::931c]:8333,1)<br>
+                2018-06-10 17:22:22 Discover: IPv6 en0:
+                2601:248:200:4516::931c<br>
+                2018-06-10 17:22:22 Bound to [::]:8333<br>
+                2018-06-10 17:22:22 Bound to 0.0.0.0:8333<br>
+                2018-06-10 17:22:22 init message: Loading P2P
+                addresses...<br>
+                2018-06-10 17:22:22 ERROR: DeserializeFileDB: Failed to
+                open file /Users/mark/Library/Application
+                Support/Bitcoin/peers.dat<br>
+                2018-06-10 17:22:22 Invalid or missing peers.dat;
+                recreating<br>
+                2018-06-10 17:22:22 init message: Loading banlist...<br>
+                2018-06-10 17:22:22 ERROR: DeserializeFileDB: Failed to
+                open file /Users/mark/Library/Application
+                Support/Bitcoin/banlist.dat<br>
+                2018-06-10 17:22:22 Invalid or missing banlist.dat;
+                recreating<br>
+                2018-06-10 17:22:22 init message: Starting network
+                threads...<br>
+                2018-06-10 17:22:22 net thread start<br>
+                2018-06-10 17:22:22 dnsseed thread start<br>
+                2018-06-10 17:22:22 addcon thread start<br>
+                2018-06-10 17:22:22 init message: Done loading<br>
+                2018-06-10 17:22:22 opencon thread start<br>
+                2018-06-10 17:22:22 msghand thread start<br>
+                2018-06-10 17:22:22 Loading addresses from DNS seeds
+                (could take a while)<br>
+                2018-06-10 17:22:22 GUI: Platform customization:
+                "macosx"<br>
+                2018-06-10 17:22:23 GUI: PaymentServer::LoadRootCAs:
+                Loaded&nbsp; 169&nbsp; root certificates<br>
+                2018-06-10 17:22:24 New outbound peer connected:
+                version: 70015, blocks=526877, peer=0<br>
+                2018-06-10 17:22:24 220 addresses found from DNS seeds<br>
+                2018-06-10 17:22:24 dnsseed thread exit<br>
+                2018-06-10 17:22:25 New outbound peer connected:
+                version: 70015, blocks=526877, peer=1<br>
+                2018-06-10 17:22:26 New outbound peer connected:
+                version: 70015, blocks=526877, peer=2<br>
+                2018-06-10 17:22:27 New outbound peer connected:
+                version: 70015, blocks=526877, peer=3<br>
+                2018-06-10 17:22:27 New outbound peer connected:
+                version: 70015, blocks=526877, peer=4<br>
+                2018-06-10 17:22:35 New outbound peer connected:
+                version: 70015, blocks=526877, peer=5<br>
+                2018-06-10 17:22:39 New outbound peer connected:
+                version: 70015, blocks=526877, peer=6<br>
+                2018-06-10 17:22:57 New outbound peer connected:
+                version: 70015, blocks=526877, peer=7<br>
+                <br>
+                And then, it may just hang there for a while...no
+                worries, it's just bootstrapping and setting up peer
+                nodes to talk to, and download the TESTNET blockchain
+                from.&nbsp; Be patient.&nbsp; This could take from 1 to
+                10 minutes, depending on bandwidth, etc.&nbsp;
+                Eventually, you should see the following output:<br>
+                <br>
+                2018-06-10 17:23:36 Pre-allocating up to position
+                0x100000 in rev00000.dat<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048
+                height=1 version=0x00000001 log2_work=33.000022 tx=2
+                date='2009-01-09 02:54:25' progress=0.000000
+                cache=0.0MiB(1txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000006a625f06636b8bb6ac7b960a8d03705d1ace08b1a19da3fdcc99ddbd
+                height=2 version=0x00000001 log2_work=33.584985 tx=3
+                date='2009-01-09 02:55:44' progress=0.000000
+                cache=0.0MiB(2txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=0000000082b5015589a3fdf2d4baff403e6f0be035a5d9742c1cae6295464449
+                height=3 version=0x00000001 log2_work=34.000022 tx=4
+                date='2009-01-09 03:02:53' progress=0.000000
+                cache=0.0MiB(3txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000004ebadb55ee9096c9a2f8880e09da59c0d68b1c228da88e48844a1485
+                height=4 version=0x00000001 log2_work=34.32195 tx=5
+                date='2009-01-09 03:16:28' progress=0.000000
+                cache=0.0MiB(4txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000009b7262315dbf071787ad3656097b892abffd1f95a1a022f896f533fc
+                height=5 version=0x00000001 log2_work=34.584985 tx=6
+                date='2009-01-09 03:23:48' progress=0.000000
+                cache=0.0MiB(5txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000003031a0e73735690c5a1ff2a4be82553b2a12b776fbd3a215dc8f778d
+                height=6 version=0x00000001 log2_work=34.807377 tx=7
+                date='2009-01-09 03:29:49' progress=0.000000
+                cache=0.0MiB(6txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=0000000071966c2b1d065fd446b1e485b2c9d9594acd2007ccbd5441cfc89444
+                height=7 version=0x00000001 log2_work=35.000022 tx=8
+                date='2009-01-09 03:39:29' progress=0.000000
+                cache=0.0MiB(7txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=00000000408c48f847aa786c2268fc3e6ec2af68e8468a34a28c61b7f1de0dc6
+                height=8 version=0x00000001 log2_work=35.169947 tx=9
+                date='2009-01-09 03:45:43' progress=0.000000
+                cache=0.0MiB(8txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000008d9dc510f23c2657fc4f67bea30078cc05a90eb89e84cc475c080805
+                height=9 version=0x00000001 log2_work=35.32195 tx=10
+                date='2009-01-09 03:54:39' progress=0.000000
+                cache=0.0MiB(9txo)<br>
+                2018-06-10 17:23:36 UpdateTip: new
+                best=000000002c05cc2e78923c34df87fd108b22221ac6076c18f3ade378a4d915e9
+                height=10 version=0x00000001 log2_work=35.459454 tx=11
+                date='2009-01-09 04:05:52' progress=0.000000
+                cache=0.0MiB(10txo)<br>
+                <b>. </b><b>. .</b><br>
+                <br>
+                This is great news.&nbsp; You've started with block
+                height 1 from January 9, 2009, downloaded that block,
+                then downloaded the next block at height 2, then the
+                block at height 3, and on and on and on.&nbsp; Feel free
+                to let this run for a while.&nbsp; When you get bored,
+                simply press "Ctrl-C" in your terminal window and
+                bitcoind will shut down gracefully like a boss.<br>
+                <br>
+                Whenever you subsequently run bitcoind -testnet
+                --printtoconsole, you'll see the following output at
+                startup of bitcoind:<br>
+                <br>
+                2018-06-10 18:44:41 Bitcoin Core version v0.16.0
+                (release build)<br>
+                2018-06-10 18:44:41 InitParameterInteraction: parameter
+                interaction: -blocksonly=1 -&gt; setting
+                -whitelistrelay=0<br>
+                2018-06-10 18:44:41 Assuming ancestors of block
+                0000000002e9e7b00e1f6dc5123a04aad68dd0f0968d8c7aa45f6640795c37b1
+                have valid signatures.<br>
+                2018-06-10 18:44:41 Setting
+nMinimumChainWork=00000000000000000000000000000000000000000000002830dab7f76dbb7d63<br>
+                2018-06-10 18:44:41 WalletParameterInteraction:
+                parameter interaction: -blocksonly=1 -&gt; setting
+                -walletbroadcast=0<br>
+                2018-06-10 18:44:41 Using the 'sse4' SHA256
+                implementation<br>
+                2018-06-10 18:44:41 Using RdRand as an additional
+                entropy source<br>
+                2018-06-10 18:44:41 Default data directory
+                /Users/mark/Library/Application Support/Bitcoin<br>
+                2018-06-10 18:44:41 Using data directory <b>/Users/mark/Library/Application
+
+
+
+
+
+
+
+
+
+
+
+                  Support/Bitcoin/testnet3</b><br>
+                2018-06-10 18:44:41 Using config file
+                /Users/mark/Library/Application
+                Support/Bitcoin/bitcoin.conf<br>
+                2018-06-10 18:44:41 Using at most 16 automatic
+                connections (256 file descriptors available)<br>
+                2018-06-10 18:44:41 Using 16 MiB out of 32/2 requested
+                for signature cache, able to store 524288 elements<br>
+                2018-06-10 18:44:41 Using 16 MiB out of 32/2 requested
+                for script execution cache, able to store 524288
+                elements<br>
+                2018-06-10 18:44:41 Using 0 threads for script
+                verification<br>
+                2018-06-10 18:44:41 scheduler thread start<br>
+                2018-06-10 18:44:41 Binding RPC on address 0.0.0.0 port
+                18332 failed.<br>
+                2018-06-10 18:44:41 HTTP: creating work queue of depth
+                16<br>
+                2018-06-10 18:44:41 Config options rpcuser and
+                rpcpassword will soon be deprecated. Locally-run
+                instances may remove rpcuser to use cookie-based auth,
+                or may be replaced with rpcauth. Please see
+                share/rpcuser for rpcauth auth generation.<br>
+                2018-06-10 18:44:41 HTTP: starting 4 worker threads<br>
+                2018-06-10 18:44:41 Using wallet directory <b>/Users/mark/Library/Application
+
+
+
+
+
+
+
+
+
+
+
+                  Support/Bitcoin/testnet3/wallets</b><br>
+                2018-06-10 18:44:41 init message: Verifying wallet(s)...<br>
+                2018-06-10 18:44:41 Using BerkeleyDB version Berkeley DB
+                4.8.30: (April&nbsp; 9, 2010)<br>
+                2018-06-10 18:44:41 Using wallet wallet.dat<br>
+                2018-06-10 18:44:41 CDBEnv::Open: <b>LogDir=/Users/mark/Library/Application
+
+
+
+
+
+
+
+
+
+
+
+                  Support/Bitcoin/testnet3/wallets/database</b>
+                ErrorFile=/Users/mark/Library/Application
+                Support/Bitcoin/testnet3/wallets/db.log<br>
+                <br>
+                I've highlighted above the things you'll want to make
+                sure you see as you run TESTNET in bold above.&nbsp;
+                Mainly, you want to make sure that bitcoind is operating
+                out of testnet3.&nbsp; See bold entries above...Don't
+                worry about the RPC binding error.<br>
+                <br>
+                Now, we're going to create a few aliases to help us
+                along.&nbsp; Linux people you can do the same.&nbsp;
+                Windows users, you'll either have to write some proshell
+                scripts or run cygwin or just&nbsp; type out the
+                contents of the aliases manually (with Windows slashes
+                replaced, etc.).<br>
+                <br>
+                First, let's establish a symbolic link to our Mac
+                Library bitcoin subdirectory:<br>
+                <br>
+                ln -s /Users/[YOURID]/Library/Application\
+                Support/Bitcoin/ .bitcoin<br>
+                <br>
+                This will make things a little easier in getting to our
+                Bitcoin directory, how instead of typing, with the
+                escaping:<br>
+                <br>
+                cd </font></font></font></font></font></font><font
+      size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1">/Users/mark/Library/Application\
+                            Support/Bitcoin/<br>
+                            <br>
+                            we can simply type (don't forget the '.',
+                            it's a hidden directory):<br>
+                            <br>
+                            cd ~/.bitcoin<br>
+                            <br>
+                            and we're there.&nbsp; This will make things
+                            a little bit more "linuxy".&nbsp; (Linux
+                            people note you may already have this as
+                            your bitcoin directory).<br>
+                            <br>
+                          </font></font></font></font></font>Now, we
+                  want to append some aliases and exports to your
+                  .bashrc startup file.&nbsp; Download <a
+                    href="bashrc.addendum.sh">this file</a> and place it
+                  in your home directory.<br>
+                  <br>
+                  NOTE:&nbsp; For the following, DO NOT merely o</font>pen&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+                your .bashrc or .bash_profile file, whichever&nbsp;
+                you're actively using, and paste the contents of
+                bashrc.addendum.sh in your file.&nbsp; This will not
+                work.<br>
+                <br>
+                Execute (assuming your startup file is .bashrc):<br>
+                <br>
+                cd<br>
+                cat bashrc.addendum.sh &gt;&gt; .bashrc<br>
+                <br>
+                This will add several commands that will hopefully make
+                your life a little easier running bitcoin core and
+                especially bitcoin-cli.&nbsp; The lines added are:<br>
+                <br>
+              </font></font></font></font></font></font><font size="-1"><font
+        size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                size="-1">export BLOCKCHAIN='testnet'<br>
+                alias btcdir="cd ~/.bitcoin/" #linux default bitcoind
+                path<br>
+                alias bitc='/usr/local/Bitcoin/bin/bitcoin-cli
+                -${BLOCKCHAIN} '<br>
+                alias bitd='/usr/local/Bitcoin/bin/bitcoind
+                -${BLOCKCHAIN} -printtoconsole '<br>
+                alias bitd-MAINNET='/usr/local/Bitcoin/bin/bitcoind
+                -mainnet -conf=~/.bitcoin/bitcoin.MAINNET.conf
+                -printtoconsole '<br>
+                alias bitc-MAINNET='/usr/local/Bitcoin/bin/bitcoin-cli
+                -mainnet -conf=~/.bitcoin/bitcoin.MAINNET.conf '<br>
+                alias btcinfo='bitcoin-cli -${BLOCKCHAIN} getwalletinfo
+                | egrep "\"balance\""; bitcoin-cli -${BLOCKCHAIN}
+                getnetworkinfo | egrep "\"version\"|connections";
+                bitcoin-cli -${BLOCKCHAIN} getmininginfo | egrep
+                "\"blocks\"|errors"'<br>
+                alias btcblock="echo \`bitcoin-cli -testnet
+                getblockcount 2&gt;&amp;1\`/\`wget -O -
+                http://blockexplorer.com/testnet/q/getblockcount 2&gt;
+                /dev/null | cut -d : -f2 | rev | cut -c 2- | rev\`"<br>
+                <br>
+                The above aliases make life a little easier and allow us
+                to hop back and forth between mainnet, testnet, and
+                regtest (later), by simply changing the BLOCKCHAIN
+                variable in a terminal to one of the following:<br>
+                <br>
+                BLOCKCHAIN='mainnet'&nbsp; (for the main bitcoin
+                blockchain...WARNING</font></font></font></font></font></font><font
+      size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1">...</font></font></font></font></font></font>WARNING</font></font></font></font></font></font><font
+      size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+                      size="-1"><font size="-1"><font size="-1"><font
+                            size="-1">...</font></font></font></font></font></font>WARNING)<br>
+                BLOCKCHAIN='testnet' (our default)<br>
+                BLOCKCHAIN='regtest' (for regtest)<br>
+                <br>
+                Save your .bashrc file (or .bash_profile) and launch a
+                new terminal.<br>
+                <br>
+                Now, launch your bitcoind server again, but this time,
+                use your alias:<br>
+                <br>
+                $ bitd<br>
+                <br>
+                You should see your same old output again as it syncs up
+                with peers, and begins to further download the blocks on
+                TESTNET.&nbsp; Keep it running.&nbsp; </font></font></font></font></font></font><font
+      size="-1"><font size="-1"><font size="-1"><font size="-1"><font
+              size="-1"><font size="-1">At some point you will have
+                downloaded all the blocks on TESTNET.<br>
+                <br>
+                Congrats.&nbsp; You're up and running.</font></font></font></font></font></font><font
+      size="-1"></font><small><span style="font-family: Times New
+        Roman,Times,serif;"><font color="#cc33cc"><span
+            style="font-weight: bold;"></span></font></span></small><br>
+    <br>
+    <p style="font-family: Times New Roman,Times,serif;"><small><span
+          style="font-weight: bold;">STEP 2</span>:&nbsp; Installing the
+        Bitcoin Explorer toolset<br>
+      </small></p>
+    <font size="-1">For this, you will need to do several things to
+      prepare your machine for building Bitcoin Explorer.&nbsp; Again,
+      these instructions will be for the Mac.&nbsp; If you are running
+      Linux, the commands will be very similar, but, depending on your
+      particular flavor (e.g., ubuntu), you will likely need to run some
+      apt gets, but your installation will generally be simpler.&nbsp;
+      Skip down to "Install Bitcoin Explorer."&nbsp; Write piazza if you
+      have questions.<br>
+      <br>
+      On the Mac, the first thing to do is to make sure brew is
+      installed.<br>
+      <br>
+      Type:<br>
+      <br>
+      $ brew -v<br>
+      <br>
+      Hopefully, you will see something like this:<br>
+      <br>
+      Homebrew 1.6.7<br>
+      Homebrew/homebrew-core (git revision 05550; last commit
+      2018-06-12)<br>
+      <br>
+      If you don't, you'll need to install brew.&nbsp; Go <a
+        href="https://brew.sh">here</a> and follow the simple
+      instruction to "Install Homebrew".&nbsp; <br>
+      <br>
+      Now, install some brewskies.&nbsp; Do the following:<br>
+      <br>
+      brew install automake berkeley-db4 libtool boost --c++11 miniupnpc
+      openssl pkg-config protobuf qt libevent python3<br>
+      [<i>NOTE:&nbsp; if you get an error try removing '--c++11' from
+        the brew install line</i>]<br>
+      <br>
+      brew install jq <br>
+      <br>
+      Then, install some more:<br>
+      <br>
+      brew install zmq <br>
+      brew install wget<br>
+    </font><br>
+    <font size="-1"><font size="-1">For the above, although slightly
+        dated, you might find <a
+href="https://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/">this
+
+
+
+
+
+
+
+
+
+
+
+          site</a> somewhat helpful.<br>
+        <br>
+      </font>Next, you will need to make sure you have installed XCode's
+      common Unix utilities.&nbsp; <br>
+      <br>
+      To do this, install xcode-select (<a
+href="http://osxdaily.com/2014/02/12/install-command-line-tools-mac-os-x/">this
+
+
+
+
+
+
+
+
+
+
+
+        site</a> may be helpful) with this command:<br>
+      <br>
+      xcode-select --install<br>
+      <br>
+      <br>
+      <b>Install Bitcoin Explorer</b><br>
+      <br>
+      Download Bitcoin Explorer from the github site <a
+        href="https://github.com/libbitcoin/libbitcoin-explorer">here</a>.&nbsp;
+
+
+
+
+
+
+
+
+
+
+
+
+      Scroll down in the web page until you come to instructions on
+      installing.&nbsp; Note there are several ways to install, one,
+      building from scratch (instructions are there for Mac, Linux, and
+      Windoze), second, using brew to install (on Mac).&nbsp; Let's use
+      brew to install Bitcoin Explorer.&nbsp; (Linux/Windoze users
+      simply follow the instructions on the web page for your OS).&nbsp;
+      Mac users, execute:<br>
+      <br>
+      brew install bx<br>
+      <br>
+      If all goes well, type the following:<br>
+      <br>
+      bx | head<br>
+      <br>
+      You should see the following:<br>
+      <br>
+      Usage: bx COMMAND [--help]<br>
+      <br>
+      Version: 4.0.0<br>
+      <br>
+      and a list of the bx commands.&nbsp; That's all good.<br>
+    </font><small><span style="font-family: Times New
+        Roman,Times,serif;"></span></small>
+    <p style="font-family: Times New Roman,Times,serif;"><big><font
+          size="-1"><big><span style="font-weight: bold;">References</span>:</big></font></big></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">You
+may
+
+
+
+
+
+
+
+
+
+
+
+        find the following references helpful (in addition to the links
+        from previous labs):<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Installing
+
+
+
+
+
+
+
+
+
+
+
+        Bitcoin Core on ubuntu: <a
+          href="https://bitcoin.org/en/full-node#linux-instructions">https://bitcoin.org/en/full-node#linux-instructions</a><br>
+        Installing Bitcoin Core on Windoze:&nbsp; <a
+          href="https://bitcoin.org/en/full-node#windows-instructions">https://bitcoin.org/en/full-node#windows-instructions</a>
+        and&nbsp; <a
+href="https://www.deepdotweb.com/2017/05/05/tutorial-start-full-bitcoin-node-windows/">https://www.deepdotweb.com/2017/05/05/tutorial-start-full-bitcoin-node-windows/<br>
+        </a>Blockchain Information (Bitcoin): <a
+          href="https://blockchain.info">https://blockchain.info</a><br>
+        Coindesk Blockchain 101: <a
+          href="https://www.scribd.com/document/550754950/Blockchain-101-CoinDesk">https://www.scribd.com/document/550754950/Blockchain-101-CoinDesk</a><br>
+        Bitcoin Wiki:&nbsp; <a
+          href="https://en.bitcoin.it/wiki/Main_Page">https://en.bitcoin.it/wiki/Main_Page</a><br>
+        Bitcoin FAQ: <a href="https://en.bitcoin.it/wiki/Help:FAQ">https://en.bitcoin.it/wiki/Help:FAQ</a><br>
+        Bitcoin Developer’s Reference: <a
+          href="https://bitcoin.org/en/developer-reference">https://bitcoin.org/en/developer-reference</a><br>
+      </font></p>
+    <span style="font-weight: bold;">Submitting:</span><br>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">Execute
+
+
+
+
+
+
+
+
+
+
+
+        the following command:<br>
+      </font></p>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1">ls
+
+
+
+
+
+
+
+
+
+
+
+        -laF ~/.bitcoin/* &gt; ~/lab.1.out.txt<br>
+      </font></p>
+    <font size="-1"><span style="color: rgb(0, 0, 0); font-family:
+        &quot;Times New Roman&quot;, Times, serif; font-size: medium;
+        font-style: normal; font-variant-ligatures: normal;
+        font-variant-caps: normal; font-weight: 400; letter-spacing:
+        normal; orphans: 2; text-align: start; text-indent: 0px;
+        text-transform: none; widows: 2; word-spacing: 0px;
+        -webkit-text-stroke-width: 0px; white-space: normal;
+        background-color: rgb(255, 255, 255); text-decoration-thickness:
+        initial; text-decoration-style: initial; text-decoration-color:
+        initial; display: inline !important; float: none;">For Labs:</span><br
+        style="color: rgb(0, 0, 0); font-family: &quot;Times New
+        Roman&quot;, Times, serif; font-size: medium; font-style:
+        normal; font-variant-ligatures: normal; font-variant-caps:
+        normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+        text-align: start; text-indent: 0px; text-transform: none;
+        widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+        white-space: normal; background-color: rgb(255, 255, 255);
+        text-decoration-thickness: initial; text-decoration-style:
+        initial; text-decoration-color: initial;">
+    </font>
+    <p style="font-family: Times New Roman,Times,serif;"><font size="-1"><span
+          style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">Each student should submit their Lab
+          files and any supporting materials to the repo (create a Lab1
+          directory for this lab, e..g.). Please include a README text
+          file that contains any instructions or additional details for
+          the TAs to assist with grading.</span><br style="color: rgb(0,
+          0, 0); font-family: &quot;Times New Roman&quot;, Times, serif;
+          font-size: medium; font-style: normal; font-variant-ligatures:
+          normal; font-variant-caps: normal; font-weight: 400;
+          letter-spacing: normal; orphans: 2; text-align: start;
+          text-indent: 0px; text-transform: none; widows: 2;
+          word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <span style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">Setup:</span><br style="color:
+          rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;, Times,
+          serif; font-size: medium; font-style: normal;
+          font-variant-ligatures: normal; font-variant-caps: normal;
+          font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <span style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">When you open the invitation URL in
+          a browser tab, you will have to complete the following steps:</span><br
+          style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <span style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">Github may ask you to grant
+          permission for GitHub Classroom to have access to your GitHub
+          account. If you are asked this question, you should say yes
+          and grant access to Github Classroom.</span><br style="color:
+          rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;, Times,
+          serif; font-size: medium; font-style: normal;
+          font-variant-ligatures: normal; font-variant-caps: normal;
+          font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <span style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">You must click “Accept this
+          assignment” or your repository will not actually be created.
+          Do not skip this step!</span><br style="color: rgb(0, 0, 0);
+          font-family: &quot;Times New Roman&quot;, Times, serif;
+          font-size: medium; font-style: normal; font-variant-ligatures:
+          normal; font-variant-caps: normal; font-weight: 400;
+          letter-spacing: normal; orphans: 2; text-align: start;
+          text-indent: 0px; text-transform: none; widows: 2;
+          word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <span style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial; display: inline
+          !important; float: none;">If you run into any issues, please
+          ask for help on Ed.</span><br style="color: rgb(0, 0, 0);
+          font-family: &quot;Times New Roman&quot;, Times, serif;
+          font-size: medium; font-style: normal; font-variant-ligatures:
+          normal; font-variant-caps: normal; font-weight: 400;
+          letter-spacing: normal; orphans: 2; text-align: start;
+          text-indent: 0px; text-transform: none; widows: 2;
+          word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+        <br style="color: rgb(0, 0, 0); font-family: &quot;Times New
+          Roman&quot;, Times, serif; font-size: medium; font-style:
+          normal; font-variant-ligatures: normal; font-variant-caps:
+          normal; font-weight: 400; letter-spacing: normal; orphans: 2;
+          text-align: start; text-indent: 0px; text-transform: none;
+          widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px;
+          white-space: normal; background-color: rgb(255, 255, 255);
+          text-decoration-thickness: initial; text-decoration-style:
+          initial; text-decoration-color: initial;">
+      </font>
+      <meta charset="utf-8">
+    </p>
+    <font size="-1"> </font>
+    <p style="font-family: Times New Roman,Times,serif;"><br>
+    </p>
+  </body>
+</html>
